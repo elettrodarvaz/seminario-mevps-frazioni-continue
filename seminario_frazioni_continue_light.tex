@@ -74,7 +74,7 @@
         \fill[PeachSoft, opacity=0.68] (19.7cm, -0.4cm) circle (2.3cm);
         \fill[TealSoft, opacity=0.35] (0.5cm, 13.7875cm) circle (2.5cm);
       \else
-        \ifnum\value{page}=38
+        \ifnum\value{page}=42
           \fill[TealSoft, opacity=0.68] (1.3cm, 13.1cm) circle (4.6cm);
           \fill[PeachSoft, opacity=0.70] (5.2cm, 14.3cm) circle (2.2cm);
           \fill[PeachSoft, opacity=0.62] (24.2cm, 1.0cm) circle (4.2cm);
@@ -85,7 +85,7 @@
           \node[anchor=south west, font=\footnotesize, text=SlateMuted] at (1.35cm, 0.52cm)
             {Frazioni Continue ed Equazioni Diofantee \,$\cdot$\, C. D. Olds, Cap. 2};
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
-            {\thepage\ / 38};
+            {\thepage\ / 42};
         \fi
       \fi
     \end{tikzpicture}%
@@ -341,14 +341,14 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.315\textwidth}
   \begin{tcolorbox}[tealbox, height=3.8cm]
-    \boxtitle{TealDark}{5 $\cdot$ Il caso generale}
-    {\fontsize{12}{16.8}\selectfont Estensione a $ax \pm by = c$, criterio del M.C.D. per $Ax \pm By = \pm C$ e procedura risolutiva completa.}
+    \boxtitle{TealDark}{5 $\cdot$ Caso generale e laboratorio}
+    {\fontsize{12}{16.8}\selectfont Estensione a $ax \pm by = c$, criterio del M.C.D. per $Ax \pm By = \pm C$, procedura completa e prova pratica in aula.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.315\textwidth}
   \begin{tcolorbox}[peachbox, height=3.8cm]
-    \boxtitle{CoralDark}{6 $\cdot$ I cinque marinai e sintesi}
-    {\fontsize{12}{16.8}\selectfont Il celebre rompicapo delle noci di cocco ($1024x - 15\,625y = 8404$) e lo sguardo d'insieme sui tre metodi.}
+    \boxtitle{CoralDark}{6 $\cdot$ Marinai, ponti e didattica}
+    {\fontsize{12}{16.8}\selectfont Il problema dei cinque marinai, il ponte con le congruenze, la sintesi sui metodi e le riflessioni didattiche.}
   \end{tcolorbox}
 \end{minipage}
 
@@ -379,21 +379,27 @@
   \end{tcolorbox}
 \end{minipage}
 
-\vspace{0.34cm}
+\vspace{0.26cm}
 \begin{minipage}[t]{0.48\textwidth}
-  \begin{tcolorbox}[tealbox, height=3.8cm]
+  \begin{tcolorbox}[tealbox, height=3.25cm, top=7pt, bottom=7pt]
     \boxtitle{TealDark}{In $\mathbb{R}$: equazione indeterminata}
-    {\fontsize{12}{16.6}\selectfont
-    Se non poniamo restrizioni su $x$ e $y$, possiamo scegliere qualunque valore reale per $x$ e ricavare subito $y$: ad esempio per $x = \dfrac{1}{2}$ otteniamo $4 + 5y = 81$, cioè $y = \dfrac{77}{5}$.}
+    {\fontsize{11.6}{15.8}\selectfont
+    Senza restrizioni su $x$ e $y$, possiamo scegliere qualunque valore reale per $x$ e ricavare subito $y$: ad esempio per $x = \frac{1}{2}$ otteniamo $4 + 5y = 81$, cioè $y = \frac{77}{5}$.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
-  \begin{tcolorbox}[peachbox, height=3.8cm]
+  \begin{tcolorbox}[peachbox, height=3.25cm, top=7pt, bottom=7pt]
     \boxtitle{CoralDark}{In $\mathbb{Z}$ (e $\mathbb{N}$): equazione diofantea}
-    {\fontsize{12}{16.6}\selectfont
-    Il fattore non può comprare mezza mucca: le soluzioni devono essere \textbf{intere} (e qui anche non negative). Queste equazioni si chiamano \textit{diofantee} in onore di Diofanto di Alessandria (III sec. d.C.).}
+    {\fontsize{11.6}{15.8}\selectfont
+    Il fattore non può comprare mezza mucca: le soluzioni devono essere \textbf{intere} (e qui anche non negative). Queste equazioni prendono il nome da Diofanto di Alessandria (III sec.\ d.C.).}
   \end{tcolorbox}
 \end{minipage}
+
+\vspace{0.22cm}
+\begin{tcolorbox}[whitecard, top=6pt, bottom=6pt, left=11pt, right=11pt]
+  {\fontsize{10.6}{14.6}\selectfont\color{SlateText}
+  \textbf{\color{CoralDark}Nota storica:} in realtà Diofanto cercava soluzioni in $\mathbb{Q}^+$ per equazioni di grado superiore; il primo algoritmo sistematico per \mbox{$ax + by = c$} in $\mathbb{Z}$ nasce in India con il metodo \textit{ku\d{t}\d{t}aka} di \=Aryabha\d{t}a (499 d.C., poi Brahmagupta) e giunge in forma completa in Europa con Claude Gaspard Bachet de Méziriac (1624).}
+\end{tcolorbox}
 
 \newpage
 
@@ -687,10 +693,10 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
 \slideheader{Svolgimento: $20x - 30y = 10$ e la famiglia di $N$}{Svolgimento}
 
 \begin{minipage}[t]{0.51\textwidth}
-  \begin{tcolorbox}[whitecard, height=5.65cm]
+  \begin{tcolorbox}[whitecard, height=4.95cm, top=7pt, bottom=7pt]
     \boxtitle{TealDark}{1. Riduzione e passo di Eulero}
-    {\fontsize{12}{16.6}\selectfont
-    Notiamo che $d = (20, 30) = 10$ divide anche il termine noto $10$; dividendo tutto per $10$ otteniamo $2x - 3y = 1$.\\[0.12cm]
+    {\fontsize{11.5}{15.8}\selectfont
+    Notiamo che $d = (20, 30) = 10$ divide anche il termine noto $10$; dividendo tutto per $10$ otteniamo $2x - 3y = 1$.\\[0.08cm]
     Isolando la variabile col coefficiente minore ($x$):
     \[
       x = \frac{1 + 3y}{2} = y + \underbrace{\frac{1 + y}{2}}_{\textstyle =\, u} \implies y = 2u - 1 \;\; (u \in \mathbb{Z}).
@@ -699,38 +705,43 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.46\textwidth}
-  \begin{tcolorbox}[peachbox, height=5.65cm]
+  \begin{tcolorbox}[peachbox, height=4.95cm, top=7pt, bottom=7pt]
     \boxtitle{CoralDark}{E senza dividere prima per $10$?}
-    {\fontsize{12}{16.6}\selectfont
+    {\fontsize{11.5}{15.8}\selectfont
     Applicando Eulero direttamente a $20x - 30y = 10$:
     \[
       x = \frac{10 + 30y}{20} = y + \frac{10 + 10y}{20} = y + u
     \]
-    si ottiene $10(2u - y) = 10$.\\[0.14cm]
+    si ottiene $10(2u - y) = 10$.\\[0.10cm]
     Diversamente da $6x + 15y = 17$, qui il fattore $10$ \textbf{si semplifica} e l'algoritmo termina comunque su $y = 2u - 1$!}
   \end{tcolorbox}
 \end{minipage}
 
-\vspace{0.3cm}
-\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
+\vspace{0.22cm}
+\begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
   \boxtitle{TealDark}{2. Ricostruzione di $N$ e verifica}
-  {\fontsize{12.2}{16.8}\selectfont
-  Sostituendo $x = 3u - 1$ in $N = 20x + 2$ (o $y = 2u - 1$ in $N = 30y + 12$) si trova $\bm{N = 60u - 18}$ ($u \in \mathbb{Z}$), con passo $60 = \operatorname{mcm}(20, 30)$.\\[0.08cm]
-  Per $u = 1$ si ottiene il minimo positivo $\bm{N = 42}$ ($42 = 20\cdot 2 + 2 = 30\cdot 1 + 12$); per $u = 2$ si ha $\bm{N = 102}$; in generale $N = 42 + 60k$ ($k \in \mathbb{Z}$).}
+  {\fontsize{11.5}{15.8}\selectfont
+  Sostituendo $x = 3u - 1$ in $N = 20x + 2$ (o $y = 2u - 1$ in $N = 30y + 12$) si trova $\bm{N = 60u - 18}$ ($u \in \mathbb{Z}$), con passo $60 = \operatorname{mcm}(20, 30)$. Per $u = 1$ si ottiene il minimo positivo $\bm{N = 42}$ ($42 = 20\cdot 2 + 2 = 30\cdot 1 + 12$); in generale $N = 42 + 60k$ ($k \in \mathbb{Z}$).}
+\end{tcolorbox}
+
+\vspace{0.20cm}
+\begin{tcolorbox}[whitecard, top=5.5pt, bottom=5.5pt, left=11pt, right=11pt]
+  {\fontsize{10.5}{14.4}\selectfont\color{SlateText}
+  \textbf{\color{CoralDark}Raccordo storico --- verso le frazioni continue:} da \textbf{Eulero} (\textit{Algebra}, 1770) si passa a \textbf{Lagrange} (\textit{Additions} all'\textit{Algebra}, 1769--1770), che salda definitivamente le equazioni diofantee alle ridotte delle frazioni continue, fino a \textbf{Carl D.\ Olds} (\textit{Continued Fractions}, 1963 / Zanichelli 1968, collana \textit{New Mathematical Library}, taglio didattico ideale per MEVPS).}
 \end{tcolorbox}
 
 \newpage
 
 % ============================================================================
-% SLIDE 9 --- RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1--1.2)
+% SLIDE 12 --- RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1--1.2)
 % ============================================================================
 \slideheader{Richiamo dal Capitolo 1: sviluppo finito e parità}{Cap. 1}
 
 \begin{minipage}[c]{0.40\textwidth}
-  \begin{tcolorbox}[whitecard]
+  \begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
     \boxtitle{TealDark}{Esempio di sviluppo pari ($n = 6$)}
     \begin{center}
-      {\fontsize{12}{14}\selectfont
+      {\fontsize{11.5}{13.5}\selectfont
       \[
         \frac{205}{93} = 2 + \cfrac{1}{4 + \cfrac{1}{1 + \cfrac{1}{8 + \cfrac{1}{1 + \cfrac{1}{1}}}}}
       \]}
@@ -739,69 +750,82 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.57\textwidth}
-  \begin{tcolorbox}[tealbox]
+  \begin{tcolorbox}[tealbox, top=7pt, bottom=7pt]
     \boxtitle{TealDark}{Teorema 1.1 (Sviluppo finito di un razionale)}
-    {\fontsize{12}{16.4}\selectfont
+    {\fontsize{11.6}{15.8}\selectfont
     Ogni frazione continua aritmetica limitata $[a_1, a_2, \dots, a_n]$ è un numero razionale e, viceversa, ogni razionale $p/q$ si sviluppa in forma finita tramite l'\textbf{algoritmo di Euclide}.}
   \end{tcolorbox}
-  \vspace{0.28cm}
-  \begin{tcolorbox}[oldsbox]
+  \vspace{0.22cm}
+  \begin{tcolorbox}[oldsbox, top=6pt, bottom=7pt]
     \oldstag{p.\,24}
-    {\rmfamily\fontsize{11.8}{16.2}\selectfont\color{SlateText}
+    {\rmfamily\fontsize{11.4}{15.6}\selectfont\color{SlateText}
     \textsc{Teorema 1.2.} \textit{Ogni numero razionale $p/q$ si può esprimere mediante una frazione continua aritmetica limitata nella quale l'ultimo termine può esser modificato in modo che il numero dei termini dello sviluppo sia pari o dispari.}}\par
-    \vspace{0.16cm}
-    {\centering\fontsize{11.4}{15.8}\selectfont\color{TealDark}
-    $[a_1, \dots, a_n] = [a_1, \dots, a_n - 1, 1] \quad (\text{se } a_n > 1)$\\[0.06cm]
+    \vspace{0.12cm}
+    {\centering\fontsize{11.2}{15.4}\selectfont\color{TealDark}
+    $[a_1, \dots, a_n] = [a_1, \dots, a_n - 1, 1] \quad (\text{se } a_n > 1)$\\[0.04cm]
     $[a_1, \dots, a_{n-1}, 1] = [a_1, \dots, a_{n-1} + 1] \quad (\text{se } a_n = 1)$\par}
   \end{tcolorbox}
 \end{minipage}
 
+\vspace{0.22cm}
+\begin{tcolorbox}[peachbox, top=6pt, bottom=6pt, left=11pt, right=11pt]
+  {\fontsize{10.6}{14.6}\selectfont\color{SlateText}
+  \textbf{\color{CoralDark}Origini storiche:} dall'\textit{anthyphairesis} di \textbf{Euclide} ($\sim 300$ a.C.) a \textbf{Rafael Bombelli} (1572, approssimazione di radici quadrate), fino a \textbf{Pietro Antonio Cataldi} (1613), che introduce la prima notazione simbolica e osserva l'oscillazione alternata delle ridotte.}
+\end{tcolorbox}
+
 \newpage
 
 % ============================================================================
-% SLIDE 10 --- RICHIAMO CAP. 1: LE RIDOTTE E IL TEOREMA 1.4 (Olds Teoremi 1.3--1.5)
+% SLIDE 13 --- RICHIAMO CAP. 1: LE RIDOTTE E IL TEOREMA 1.4 (Olds Teoremi 1.3--1.5)
 % ============================================================================
 \slideheader{Richiamo dal Capitolo 1: le ridotte e il Teorema 1.4}{Cap. 1}
 
 \noindent
 \begin{minipage}[c]{0.47\textwidth}
-  \begin{tcolorbox}[oldsbox]
+  \begin{tcolorbox}[oldsbox, top=5pt, bottom=6pt]
     \oldstag{p.\,29}
-    {\rmfamily\fontsize{11.3}{15.5}\selectfont\color{SlateText}
+    {\rmfamily\fontsize{10.6}{14.2}\selectfont\color{SlateText}%
+    \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
     \textsc{Teorema 1.3.} \textit{I numeratori $p_i$ ed i denominatori $q_i$ delle ridotte $c_i$ della frazione continua $[a_1, a_2, \dots, a_n]$ soddisfano le uguaglianze}
     \begin{align}
-      p_i &= a_i p_{i-1} + p_{i-2} \nonumber\\[-2pt]
-      q_i &= a_i q_{i-1} + q_{i-2} \qquad (i = 3, 4, 5, \dots, n) \tag{1.28}
+      p_i &= a_i p_{i-1} + p_{i-2} \nonumber\\[-3pt]
+      q_i &= a_i q_{i-1} + q_{i-2} \quad (i = 3, 4, 5, \dots, n) \tag{1.28}
     \end{align}
     \textit{con i valori iniziali}
     \begin{align}
-      p_1 &= a_1, \qquad p_2 = a_2 a_1 + 1 \nonumber\\[-2pt]
+      p_1 &= a_1, \qquad p_2 = a_2 a_1 + 1 \nonumber\\[-3pt]
       q_1 &= 1, \qquad\;\; q_2 = a_2. \tag{1.29}
     \end{align}}\par
-    \vspace{0.08cm}
-    {\fontsize{11}{15.2}\selectfont\color{SlateMuted}
+    \vspace{0.04cm}
+    {\fontsize{10.2}{13.8}\selectfont\color{SlateMuted}
     Ponendo convenzionalmente $p_{-1} = 0$, $p_0 = 1$, $q_{-1} = 1$, $q_0 = 0$, le ricorrenze (1.28) valgono già da $i = 1$ in poi e organizzano i calcoli in tabella.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.50\textwidth}
-  \begin{tcolorbox}[oldsbox, colframe=TealPrimary!65!white]
+  \begin{tcolorbox}[oldsbox, colframe=TealPrimary!65!white, top=5pt, bottom=6pt]
     \oldstag{p.\,35}
-    {\rmfamily\fontsize{11.5}{15.8}\selectfont\color{SlateText}
-    \textsc{Teorema 1.4.} \textit{Se si pone, come nel teorema 1.3, $p_i = a_i p_{i-1} + p_{i-2}$ e $q_i = a_i q_{i-1} + q_{i-2}$, allora}\\[0.14cm]
+    {\rmfamily\fontsize{10.9}{14.8}\selectfont\color{SlateText}
+    \textsc{Teorema 1.4.} \textit{Se si pone, come nel teorema 1.3, $p_i = a_i p_{i-1} + p_{i-2}$ e $q_i = a_i q_{i-1} + q_{i-2}$, allora}\\[0.10cm]
     \hspace*{0.3cm}$p_i q_{i-1} - p_{i-1} q_i = (-1)^i$, \hfill \textit{per $i \geqslant 0$.}}
   \end{tcolorbox}
-  \vspace{0.28cm}
-  \begin{tcolorbox}[oldsbox]
+  \vspace{0.18cm}
+  \begin{tcolorbox}[oldsbox, top=5pt, bottom=6pt]
     \oldstag{p.\,36}
-    {\rmfamily\fontsize{11.4}{15.6}\selectfont\color{SlateText}
+    {\rmfamily\fontsize{10.8}{14.6}\selectfont\color{SlateText}
     \textsc{Corollario 1.5.} \textit{Tutte le ridotte $c_i = p_i / q_i$ ($i \geqslant 1$) d'una frazione continua aritmetica sono frazioni ridotte ai minimi termini, vale a dire $p_i$ e $q_i$ non hanno divisori comuni all'infuori di $+1$ e di $-1$.}}
   \end{tcolorbox}
-  \vspace{0.22cm}
-  \begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
-    {\fontsize{11.4}{15.5}\selectfont
+  \vspace{0.16cm}
+  \begin{tcolorbox}[tealbox, top=5pt, bottom=5pt]
+    {\fontsize{10.8}{14.6}\selectfont
     \textbf{Conseguenza immediata:} ogni divisore comune di $p_i$ e $q_i$ divide $(-1)^i$, quindi $(p_i, q_i) = 1$.}
   \end{tcolorbox}
 \end{minipage}
+
+\vspace{0.20cm}
+\begin{tcolorbox}[peachbox, top=5.5pt, bottom=5.5pt, left=11pt, right=11pt]
+  {\fontsize{10.5}{14.4}\selectfont\color{SlateText}
+  \textbf{\color{CoralDark}Nota storica:} \textbf{John Wallis} (1655) conia il termine \textit{fractio continua} e formula le ricorrenze di $p_i, q_i$; nel 1682 \textbf{Christiaan Huygens} usa le ridotte per scegliere i denti degli ingranaggi del suo planetario meccanico.}
+\end{tcolorbox}
 
 \newpage
 
@@ -1521,7 +1545,97 @@ Moltiplicando eventualmente per $-1$, ogni equazione lineare $\pm Ax \pm By = C$
 \newpage
 
 % ============================================================================
-% SLIDE 21 --- MARINAI, NOCI DI COCCO E SCIMMIE: L'ENUNCIATO (Olds sez.2.7)
+% SLIDE 33 --- PROVA TU: TABELLA MUTA SU 23x - 10y = 1 (Mini-laboratorio)
+% ============================================================================
+\slideheader{Prova tu: tabella muta su $23x - 10y = 1$}{Laboratorio}
+
+\begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
+  \boxtitle{TealDark}{Consegna (2--3 minuti)}
+  {\fontsize{11.6}{16}\selectfont
+  Usa la tabella delle ridotte di Olds per trovare una \textbf{soluzione particolare} $(x_0, y_0)$ e la \textbf{famiglia generale} delle soluzioni intere di $\bm{23x - 10y = 1}$.}
+\end{tcolorbox}
+
+\vspace{0.24cm}
+\begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
+  \centering
+  {\fontsize{12}{15.5}\selectfont
+  \renewcommand{\arraystretch}{1.42}
+  \setlength{\tabcolsep}{16pt}
+  \begin{tabular}{c|cc|cccc}
+    \bfseries $i$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+    \hline
+    $a_i$ & & & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+    $p_i$ & $0$ & $1$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+    $q_i$ & $1$ & $0$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+    \hline
+    $c_i = \frac{p_i}{q_i}$ & & & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$
+  \end{tabular}}
+\end{tcolorbox}
+
+\vspace{0.24cm}
+\begin{tcolorbox}[peachbox, top=6pt, bottom=6pt]
+  \boxtitle{CoralDark}{Attenzione alla parità!}
+  {\fontsize{11.6}{16}\selectfont
+  Prima di riempire la tabella, controlla lo sviluppo naturale $\frac{23}{10} = [2, 3, 3]$ ($n = 3$, \textbf{dispari}): applica il \textbf{Teorema 1.2} per ottenere uno sviluppo di lunghezza \textbf{pari} ($n = 4$), così che $p_4 q_3 - p_3 q_4 = (-1)^4 = +1$.}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% SLIDE 34 --- SOLUZIONE: 23x - 10y = 1 (Mini-laboratorio)
+% ============================================================================
+\slideheader{Soluzione: $23x - 10y = 1$}{Laboratorio}
+
+{\fontsize{11.8}{16}\selectfont
+Applicando il Teorema 1.2 a $[2, 3, 3]$ ($a_3 = 3 > 1$) otteniamo lo sviluppo \textbf{pari} ($n = 4$): $\frac{23}{10} = [2, 3, 2, 1]$. Compiliamo le ricorrenze $p_i = a_i p_{i-1} + p_{i-2}$ e $q_i = a_i q_{i-1} + q_{i-2}$:}
+
+\vspace{0.20cm}
+\begin{tcolorbox}[whitecard, top=6pt, bottom=6pt]
+  \centering
+  {\fontsize{11.5}{15}\selectfont
+  \renewcommand{\arraystretch}{1.35}
+  \setlength{\tabcolsep}{14pt}
+  \begin{tabular}{c|cc|cccc}
+    \bfseries $i$ & $-1$ & $0$ & $1$ & $2$ & \hlsm{$3$} & $4$ \\
+    \hline
+    $a_i$ & & & $2$ & $3$ & \hlsm{$2$} & $1$ \\
+    $p_i$ & $0$ & $1$ & $2$ & $7$ & \hlsm{$16$} & $23$ \\
+    $q_i$ & $1$ & $0$ & $1$ & $3$ & \hlsm{$7$} & $10$ \\
+    \hline
+    $c_i = \frac{p_i}{q_i}$ & & & $\frac{2}{1}$ & $\frac{7}{3}$ & \hlsm{$\frac{16}{7}$} & $\frac{23}{10}$
+  \end{tabular}}
+\end{tcolorbox}
+
+\vspace{0.22cm}
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.55cm, top=6pt, bottom=6pt]
+    \boxtitle{TealDark}{Soluzione particolare e famiglia generale}
+    {\fontsize{11.3}{15.2}\selectfont
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{2pt}%
+    Dalla penultima ridotta $c_3 = \frac{16}{7}$ leggiamo $(x_0, y_0) = (q_3, p_3) = \bm{(7, 16)}$.\\
+    La famiglia generale delle soluzioni intere è:
+    \[
+      \bm{x = 7 + 10t, \qquad y = 16 + 23t \qquad (t \in \mathbb{Z}).}
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.55cm, top=6pt, bottom=6pt]
+    \boxtitle{CoralDark}{Verifica immediata}
+    {\fontsize{11.3}{15.2}\selectfont
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    Sostituendo $(x_0, y_0) = (7, 16)$ nell'equazione:
+    \[
+      23 \cdot 7 - 10 \cdot 16 = 161 - 160 = \bm{1}.
+    \]
+    Per ogni $t \in \mathbb{Z}$, il contributo $23(10t) - 10(23t)$ si annulla!}
+  \end{tcolorbox}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% SLIDE 35 --- MARINAI, NOCI DI COCCO E SCIMMIE: L'ENUNCIATO (Olds sez.2.7)
 % ============================================================================
 \slideheader{Un problema celebre: marinai, noci di cocco e scimmie}{Olds sez.2.7}
 
@@ -1670,7 +1784,51 @@ Moltiplicando $(x_1, y_1) = (10\,849,\; 711)$ per $c = 8404$ troviamo una soluzi
 \newpage
 
 % ============================================================================
-% SLIDE 25 --- SINTESI FINALE: TRE METODI, UNA STESSA STRUTTURA
+% SLIDE 39 --- IL PONTE CON IL PRIMO ANNO: LE CONGRUENZE (ARITMETICA, UNIPI)
+% ============================================================================
+\slideheader{Il ponte con il primo anno: le congruenze (Aritmetica, UniPi)}{Ponte UniPi}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[whitecard, height=6.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{L'approccio modulare (D'Adderio -- Gaiffi, Cap.\ 2, Sez.\ 5--6)}
+    {\fontsize{11.1}{15.2}\selectfont
+    Nel corso di \textit{Aritmetica} all'Università di Pisa l'equazione \mbox{$Ax + By = C$} si affronta tramite l'aritmetica modulare:\\[0.12cm]
+    \textbf{1.} Si traduce nella congruenza lineare $Ax \equiv C \pmod B$.\\[0.10cm]
+    \textbf{2.} Se $d = \operatorname{MCD}(A, B) \mid C$, si divide tutto (anche il modulo) per $d$ ottenendo $a'x \equiv c' \pmod{b'}$ con $\operatorname{MCD}(a', b') = 1$, e si moltiplica per l'inverso di $a'$ modulo $b'$ (via Bézout o calcolo rapido dei resti).\\[0.10cm]
+    \textbf{3.} Si sostituisce $x = x_0 + b'k$ nell'equazione per ricavare $y$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.425\textwidth}
+  \begin{tcolorbox}[tealbox, height=6.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Esempio: il fattore ($8x + 5y = 81$)}
+    {\fontsize{11.3}{15.6}\selectfont
+    Riducendo modulo $5$:
+    \[
+      8x \equiv 81 \pmod 5 \;\iff\; 3x \equiv 1 \pmod 5.
+    \]
+    L'inverso di $3$ modulo $5$ è $2$ ($3\cdot 2 \equiv 1$):
+    \[
+      x \equiv 2 \pmod 5 \;\implies\; \bm{x = 2 + 5k} \;\; (k \in \mathbb{Z}).
+    \]
+    Sostituendo in $8(2 + 5k) + 5y = 81$:
+    \[
+      16 + 40k + 5y = 81 \;\implies\; \bm{y = 13 - 8k}.
+    \]}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[peachbox, top=7pt, bottom=7pt]
+  \boxtitle{CoralDark}{Raccordo MEVPS}
+  {\fontsize{11.3}{15.4}\selectfont
+  Eulero, congruenze + Bézout e ridotte delle frazioni continue sono \textbf{tre codifiche dello stesso motore} (l'algoritmo di Euclide). Con numeri piccoli le congruenze sono rapidissime, ma con coefficienti grandi (come i $5$ marinai) trovare l'inverso modulare richiede comunque Euclide a ritroso --- ed è lì che la tabella di Olds eccelle.}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% SLIDE 40 --- SINTESI FINALE: TRE METODI, UNA STESSA STRUTTURA
 % ============================================================================
 \slideheader{Tre metodi, una stessa struttura}{Conclusione}
 
@@ -1707,7 +1865,42 @@ Moltiplicando $(x_1, y_1) = (10\,849,\; 711)$ per $c = 8404$ troviamo una soluzi
 \newpage
 
 % ============================================================================
-% SLIDE 38 --- CHIUSURA E RINGRAZIAMENTI
+% SLIDE 41 --- SGUARDO DIDATTICO: DIFFICOLTÀ E SCUOLA DELL'OBBLIGO
+% ============================================================================
+\slideheader{Sguardo didattico: difficoltà e scuola dell'obbligo}{Didattica}
+
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=6.95cm, top=7pt, bottom=7pt]
+    \boxtitle{CoralDark}{Ostacoli didattici principali}
+    {\fontsize{10.9}{14.9}\selectfont
+    \textbf{1.\ Contratto didattico:} rottura dell'automatismo {\guillemotleft}2 incognite $\Rightarrow$ 2 equazioni{\guillemotright}.\\[0.12cm]
+    \textbf{2.\ Continuo vs.\ discreto:} passare dalla retta in $\mathbb{R}^2$ al reticolo di punti a coordinate intere in $\mathbb{Z}^2$.\\[0.12cm]
+    \textbf{3.\ Parametro libero e non unicità:} accettare una famiglia infinita e capire che parametrizzazioni diverse descrivono lo stesso insieme.\\[0.12cm]
+    \textbf{4.\ Sulle frazioni continue:} sovraccarico visivo delle frazioni annidate e rischio che la tabella delle ridotte sembri un {\guillemotleft}trucco{\guillemotright} se non motivata.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=6.95cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Collocazione a spirale nella scuola dell'obbligo}
+    {\fontsize{10.9}{14.9}\selectfont
+    $\bullet$ \textbf{Secondaria di I grado (2\textsuperscript{a}--3\textsuperscript{a} media):} problemi di contesto, vincoli di interezza, tentativi ragionati e ruolo del $\operatorname{MCD}$ (niente parametri né frazioni continue).\\[0.16cm]
+    $\bullet$ \textbf{Biennio Secondaria di II grado (1\textsuperscript{a}--2\textsuperscript{a} superiore --- livello ideale):} in 1\textsuperscript{a} algoritmo di Euclide e sviluppo finito; in 2\textsuperscript{a} metodo di Eulero, famiglia parametrica e lettura geometrica sul piano cartesiano.\\[0.16cm]
+    $\bullet$ \textbf{Oltre l'obbligo (Triennio / Liceo Matematico):} Teorema 1.4 per induzione, tabella delle ridotte e congruenze lineari.}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.24cm}
+\begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
+  \boxtitle{TealDark}{Perché introdurlo}
+  {\fontsize{11.2}{15.2}\selectfont
+  Scardina gli automatismi algebrici, ridà dignità all'aritmetica di $\mathbb{Z}$ (spesso schiacciata dal calcolo in $\mathbb{R}$) e unifica divisione con resto, algoritmo di Euclide, retta cartesiana e pensiero algoritmico.}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% SLIDE 42 --- CHIUSURA E RINGRAZIAMENTI
 % ============================================================================
 \vspace*{\fill}
 \begin{center}
