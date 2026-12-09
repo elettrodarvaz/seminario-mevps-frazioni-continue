@@ -1,0 +1,1768 @@
+% !TEX program = xelatex
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{ragged2e}
+
+% ---- Formato 16:9 widescreen (25.4cm x 14.2875cm) ----
+\pdfpagewidth=25.4cm
+\pdfpageheight=14.2875cm
+\paperwidth=25.4cm
+\paperheight=14.2875cm
+\special{papersize=25.4cm,14.2875cm}
+\hoffset=0pt
+\voffset=0pt
+\oddsidemargin=\dimexpr 1.35cm - 1in\relax
+\evensidemargin=\dimexpr 1.35cm - 1in\relax
+\topmargin=\dimexpr 0.90cm - 1in\relax
+\headheight=0pt
+\headsep=0pt
+\footskip=0pt
+\textwidth=22.7cm
+\textheight=12.45cm
+\parindent=0pt
+\pagestyle{empty}
+
+% ---- Tipografia unica: Nunito (titoli) + Fira Sans (testo) + Fira Math (formule) ----
+\setmainfont{FiraSans}[
+  Path = fonts/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-SemiBold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-SemiBoldItalic
+]
+\setsansfont{FiraSans}[
+  Path = fonts/,
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-SemiBold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-SemiBoldItalic
+]
+\newfontfamily\titlefont{Nunito}[
+  Path = fonts/,
+  Extension = .otf,
+  Ligatures = TeX,
+  UprightFont = *-Bold,
+  BoldFont = *-ExtraBold,
+  ItalicFont = *-BoldItalic
+]
+\setmathfont{FiraMath-Regular.otf}[Path = fonts/]
+\RaggedRight
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt}%
+  \setlength{\belowdisplayskip}{7pt}%
+  \setlength{\abovedisplayshortskip}{5pt}%
+  \setlength{\belowdisplayshortskip}{5pt}%
+}
+
+% ---- Palette "Caldo Morbido (Teal + Corallo)" ----
+\definecolor{CreamBg}{HTML}{FDF8F3}
+\definecolor{ArchivalPaper}{HTML}{FFFDF9}
+\definecolor{ArchivalBorder}{HTML}{D6C7B2}
+\definecolor{CardWhite}{HTML}{FFFFFF}
+\definecolor{CardBorder}{HTML}{E2E8F0}
+\definecolor{SlateText}{HTML}{1E293B}
+\definecolor{SlateMuted}{HTML}{475569}
+\definecolor{TealPrimary}{HTML}{0D9488}
+\definecolor{TealDark}{HTML}{0F766E}
+\definecolor{TealSoft}{HTML}{CCFBF1}
+\definecolor{CoralAccent}{HTML}{E05A47}
+\definecolor{CoralDark}{HTML}{9A3412}
+\definecolor{PeachSoft}{HTML}{FFEDD5}
+
+\pagecolor{CreamBg}
+\color{SlateText}
+
+% ---- Stili box arrotondati ----
+\tcbset{
+  whitecard/.style={
+    colback=CardWhite,
+    colframe=CardBorder,
+    boxrule=0.85pt,
+    arc=10pt,
+    left=12pt, right=12pt, top=9pt, bottom=9pt,
+    boxsep=0pt,
+    before upper=\RaggedRight
+  },
+  tealbox/.style={
+    colback=TealSoft,
+    colframe=TealPrimary!45!white,
+    boxrule=0.9pt,
+    arc=10pt,
+    left=12pt, right=12pt, top=9pt, bottom=9pt,
+    boxsep=0pt,
+    before upper=\RaggedRight
+  },
+  peachbox/.style={
+    colback=PeachSoft,
+    colframe=CoralAccent!40!white,
+    boxrule=0.9pt,
+    arc=10pt,
+    left=12pt, right=12pt, top=9pt, bottom=9pt,
+    boxsep=0pt,
+    before upper=\RaggedRight
+  },
+  oldsbox/.style={
+    colback=ArchivalPaper,
+    colframe=ArchivalBorder,
+    boxrule=1pt,
+    arc=8pt,
+    left=10pt, right=10pt, top=6pt, bottom=7pt,
+    boxsep=0pt
+  }
+}
+
+\newcommand{\oldstag}[1]{%
+  {\titlefont\fontsize{12.5}{15}\selectfont\color{CoralDark} Testo originale \,$\cdot$\, Olds (1968), #1}\par\vspace{0.12cm}%
+}
+
+% ---- Macro grafiche ----
+\newcommand{\pill}[3]{%
+  \tikz[baseline=(n.base)]\node[fill=#1, text=#2, rounded corners=8pt, inner xsep=9pt, inner ysep=3.5pt, font=\titlefont\small] (n) {#3};%
+}
+
+\newcommand{\hl}[1]{%
+  \tikz[baseline=(m.base)]\node[fill=TealSoft, rounded corners=4pt, inner xsep=5pt, inner ysep=2pt, text=TealDark, font=\bfseries] (m) {#1};%
+}
+
+\newcommand{\hlsm}[1]{%
+  \tikz[baseline=(m.base)]\node[fill=TealSoft, rounded corners=3.5pt, inner xsep=3.5pt, inner ysep=1.5pt, text=TealDark, font=\bfseries\small] (m) {#1};%
+}
+
+\newcommand{\boxtitle}[2]{{\titlefont\fontsize{12.5}{15}\selectfont\color{#1} #2}\par\vspace{0.14cm}}
+
+\newcounter{slidenum}
+\newcommand{\slideheader}[2]{%
+  \stepcounter{slidenum}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[TealSoft, opacity=0.42] ([xshift=-0.7cm, yshift=-0.5cm]current page.north east) circle (2.1cm);
+    \fill[PeachSoft, opacity=0.42] ([xshift=0.4cm, yshift=0.35cm]current page.south west) circle (1.7cm);
+  \end{tikzpicture}%
+  \noindent
+  {\titlefont\bfseries\fontsize{21}{24.5}\selectfont\color{SlateText} #1}\par
+  \vspace{0.22cm}
+  {\color{CardBorder}\hrule height 0.85pt}\par
+  \vspace{0.38cm}
+}
+
+\newcommand{\slidefooter}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, font=\footnotesize, text=SlateMuted] at ([xshift=1.35cm, yshift=0.52cm]current page.south west) {Frazioni Continue ed Equazioni Diofantee \,$\cdot$\, C. D. Olds, Cap. 2};
+    \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at ([xshift=-1.35cm, yshift=0.52cm]current page.south east) {\theslidenum\ / 38};
+  \end{tikzpicture}%
+}
+
+% ---- Mini-schema frecce di Olds (p. 33-34) ----
+\newcommand{\oldsarrow}[4]{%
+  \begin{tikzpicture}[baseline=(t1.base), >=stealth]
+    \node[inner sep=1.5pt, font=\small] (t2) at (0,0) {$#4$};
+    \node[inner sep=1.5pt, font=\small] (t1) at (1.35,0) {$#3$};
+    \node[inner sep=1.5pt, font=\small\bfseries] (ai) at (2.15,0.44) {$#2$};
+    \draw[->, #1, line width=0.95pt] (ai.south west) -- (t1.north east);
+    \draw[->, #1, line width=0.95pt] (t1.west) -- (t2.east);
+  \end{tikzpicture}%
+}
+
+% ---- Tabella progressiva delle ridotte per 205/93 = [2,4,1,8,1,1] ----
+% Parametro #1: 0 = impostazione iniziale; 1..6 = passo i attivo con frecce di Olds; 7 = tabella finale
+\newcommand{\convergenttable}[1]{%
+  \begin{tikzpicture}[>=stealth]
+    % Evidenziazione colonna attiva (passi 1..6) o colonna i=5 (passo 7) o colonne iniziali (passo 0)
+    \ifnum#1=0
+      \fill[TealSoft!38, rounded corners=6pt] (2.68,0.68) rectangle (6.32,2.54);
+    \fi
+    \ifnum#1=1 \fill[TealSoft!26, rounded corners=6pt] (6.88,-0.30) rectangle (8.52,4.12); \fi
+    \ifnum#1=2 \fill[TealSoft!26, rounded corners=6pt] (9.08,-0.30) rectangle (10.72,4.12); \fi
+    \ifnum#1=3 \fill[TealSoft!26, rounded corners=6pt] (11.28,-0.30) rectangle (12.92,4.12); \fi
+    \ifnum#1=4 \fill[TealSoft!26, rounded corners=6pt] (13.48,-0.30) rectangle (15.12,4.12); \fi
+    \ifnum#1=5 \fill[TealSoft!26, rounded corners=6pt] (15.68,-0.30) rectangle (17.32,4.12); \fi
+    \ifnum#1=6 \fill[TealSoft!26, rounded corners=6pt] (17.88,-0.30) rectangle (19.52,4.12); \fi
+    \ifnum#1=7 \fill[TealSoft!50, rounded corners=6pt] (15.68,-0.30) rectangle (17.32,4.12); \fi
+
+    % Linee griglia sottili
+    \draw[CardBorder, line width=0.85pt] (0.0, 3.50) -- (19.9, 3.50);
+    \draw[CardBorder, line width=0.85pt] (0.0, 0.56) -- (19.9, 0.56);
+    \draw[CardBorder, line width=0.85pt] (2.35, 4.10) -- (2.35, -0.28);
+    \draw[CardBorder, line width=0.85pt] (6.58, 4.10) -- (6.58, -0.28);
+
+    % Intestazioni di riga
+    \node[font=\bfseries, text=SlateText] at (1.15, 3.84) {$i$};
+    \node[text=SlateMuted] at (1.15, 3.04) {$a_i$};
+    \node[font=\bfseries, text=TealDark] at (1.15, 2.02) {$p_i$};
+    \node[font=\bfseries, text=CoralDark] at (1.15, 1.00) {$q_i$};
+    \node[text=SlateText] at (1.15, 0.10) {$c_i = \frac{p_i}{q_i}$};
+
+    % Indici di colonna i
+    \node[font=\small, text=SlateMuted] at (3.5, 3.84) {$-1$};
+    \node[font=\small, text=SlateMuted] at (5.5, 3.84) {$0$};
+    \node[font=\small\bfseries, text=SlateText] at (7.7, 3.84) {$1$};
+    \node[font=\small\bfseries, text=SlateText] at (9.9, 3.84) {$2$};
+    \node[font=\small\bfseries, text=SlateText] at (12.1, 3.84) {$3$};
+    \node[font=\small\bfseries, text=SlateText] at (14.3, 3.84) {$4$};
+    \ifnum#1=7
+      \node[font=\small\bfseries, text=TealDark] at (16.5, 3.84) {$5$};
+    \else
+      \node[font=\small\bfseries, text=SlateText] at (16.5, 3.84) {$5$};
+    \fi
+    \node[font=\small\bfseries, text=SlateText] at (18.7, 3.84) {$6$};
+
+    % Valori iniziali (i = -1, 0)
+    \node[inner sep=4pt, font=\normalsize] (P0) at (3.5, 2.02) {$0$};
+    \node[inner sep=4pt, font=\normalsize] (P1) at (5.5, 2.02) {$1$};
+    \node[inner sep=4pt, font=\normalsize] (Q0) at (3.5, 1.00) {$1$};
+    \node[inner sep=4pt, font=\normalsize] (Q1) at (5.5, 1.00) {$0$};
+
+    % Quozienti parziali a_1 .. a_6 (sempre visibili)
+    \foreach \idx/\aval/\xpos in {2/2/7.7, 3/4/9.9, 4/1/12.1, 5/8/14.3, 6/1/16.5, 7/1/18.7} {
+      \ifnum\numexpr#1+1\relax=\idx
+        \node[draw=SlateMuted!65, fill=CreamBg, rounded corners=4pt, inner xsep=6pt, inner ysep=2.5pt, font=\bfseries] (A\idx) at (\xpos, 3.04) {$\aval$};
+      \else
+        \node[inner sep=4pt] (A\idx) at (\xpos, 3.04) {$\aval$};
+      \fi
+    }
+
+    % Valori p_i, q_i, c_i per i = 1..6 (progressivi secondo #1)
+    \foreach \stepi/\idx/\xpos/\pval/\qval in {1/2/7.7/2/1, 2/3/9.9/9/4, 3/4/12.1/11/5, 4/5/14.3/97/44, 5/6/16.5/108/49, 6/7/18.7/205/93} {
+      \ifnum#1<\stepi
+        \node[text=SlateMuted!40] (P\idx) at (\xpos, 2.02) {$\cdot$};
+        \node[text=SlateMuted!40] (Q\idx) at (\xpos, 1.00) {$\cdot$};
+        \node[text=SlateMuted!40] at (\xpos, 0.10) {$\cdot$};
+      \else
+        \ifnum#1=\stepi
+          \node[fill=TealSoft, draw=TealPrimary, line width=0.85pt, rounded corners=4pt, inner xsep=5.5pt, inner ysep=2pt, text=TealDark, font=\bfseries] (P\idx) at (\xpos, 2.02) {$\pval$};
+          \node[fill=PeachSoft, draw=CoralAccent, line width=0.85pt, rounded corners=4pt, inner xsep=5.5pt, inner ysep=2pt, text=CoralDark, font=\bfseries] (Q\idx) at (\xpos, 1.00) {$\qval$};
+          \node[text=TealDark, font=\bfseries\small] at (\xpos, 0.10) {$\frac{\pval}{\qval}$};
+        \else
+          \ifnum#1=7
+            \ifnum\stepi=5
+              \node[text=TealDark, font=\bfseries] (P\idx) at (\xpos, 2.02) {$\pval$};
+              \node[text=TealDark, font=\bfseries] (Q\idx) at (\xpos, 1.00) {$\qval$};
+              \node[text=TealDark, font=\bfseries] at (\xpos, 0.10) {$\frac{\pval}{\qval}$};
+            \else
+              \node[inner sep=4pt] (P\idx) at (\xpos, 2.02) {$\pval$};
+              \node[inner sep=4pt] (Q\idx) at (\xpos, 1.00) {$\qval$};
+              \node at (\xpos, 0.10) {$\frac{\pval}{\qval}$};
+            \fi
+          \else
+            \node[inner sep=4pt] (P\idx) at (\xpos, 2.02) {$\pval$};
+            \node[inner sep=4pt] (Q\idx) at (\xpos, 1.00) {$\qval$};
+            \node at (\xpos, 0.10) {$\frac{\pval}{\qval}$};
+          \fi
+        \fi
+      \fi
+    }
+
+    % Frecce di Olds per il passo attivo #1 in {1..6}
+    \ifnum#1>0
+      \ifnum#1<7
+        \edef\acurr{A\the\numexpr#1+1\relax}%
+        \edef\pprev{P\the\numexpr#1\relax}%
+        \edef\pprevtwo{P\the\numexpr#1-1\relax}%
+        \edef\qprev{Q\the\numexpr#1\relax}%
+        \edef\qprevtwo{Q\the\numexpr#1-1\relax}%
+        % Frecce Teal per p_i: a_i --(x)--> p_{i-1} --(+)--> p_{i-2}
+        \draw[->, TealPrimary, line width=1.2pt] (\acurr.south west) -- (\pprev.north east)
+          node[pos=0.46, fill=CardWhite, inner sep=0.8pt, font=\scriptsize\bfseries, text=TealDark] {$\times$};
+        \draw[->, TealPrimary, line width=1.2pt] (\pprev.west) -- (\pprevtwo.east)
+          node[midway, above=-1pt, fill=CardWhite, inner sep=0.8pt, font=\scriptsize\bfseries, text=TealDark] {$+$};
+        % Frecce Corallo per q_i: a_i --(x)--> q_{i-1} --(+)--> q_{i-2}
+        \draw[->, CoralAccent, line width=1.2pt] (\acurr.south) -- (\qprev.north east)
+          node[pos=0.64, fill=CardWhite, inner sep=0.8pt, font=\scriptsize\bfseries, text=CoralDark] {$\times$};
+        \draw[->, CoralAccent, line width=1.2pt] (\qprev.west) -- (\qprevtwo.east)
+          node[midway, above=-1pt, fill=CardWhite, inner sep=0.8pt, font=\scriptsize\bfseries, text=CoralDark] {$+$};
+      \fi
+    \fi
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% ============================================================================
+% SLIDE 1 — COPERTINA
+% ============================================================================
+\stepcounter{slidenum}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[TealSoft, opacity=0.72] ([xshift=-1.4cm, yshift=1.1cm]current page.south east) circle (5.4cm);
+  \fill[PeachSoft, opacity=0.68] ([xshift=-5.7cm, yshift=-0.4cm]current page.south east) circle (2.3cm);
+  \fill[TealSoft, opacity=0.35] ([xshift=0.5cm, yshift=-0.5cm]current page.north west) circle (2.5cm);
+\end{tikzpicture}
+
+\vspace*{0.25cm}
+\pill{TealSoft}{TealDark}{MEVPS \,$\cdot$\, ARITMETICA} \hspace{0.25cm} \pill{PeachSoft}{CoralDark}{SEMINARIO}
+
+\vspace{1.45cm}
+{\titlefont\bfseries\fontsize{36}{41}\selectfont\color{SlateText} Frazioni Continue ed\\[0.15cm]
+\color{TealPrimary} Equazioni Diofantee\par}
+
+\vspace{0.6cm}
+\begin{minipage}{0.76\textwidth}
+  {\fontsize{14.5}{20.5}\selectfont\color{SlateMuted}
+  Dai metodi elementari di Eulero alla risoluzione generale delle equazioni lineari intere tramite le ridotte delle frazioni continue.}
+\end{minipage}
+
+\vfill
+\begin{tcolorbox}[whitecard, width=0.72\textwidth, left=14pt, right=14pt, top=9pt, bottom=9pt]
+  \begin{minipage}{0.68\textwidth}
+    {\small\color{SlateMuted} Relatore}\\[-0.04cm]
+    {\titlefont\large\color{SlateText} Riccardo Martinelli}\\[0.04cm]
+    {\footnotesize\color{SlateMuted} Riferimento: C. D. Olds, \textit{Frazioni continue} (Zanichelli, Cap. 2)}
+  \end{minipage}\hfill
+  \begin{minipage}{0.28\textwidth}
+    \raggedleft\pill{PeachSoft}{CoralDark}{$Ax \pm By = \pm C$}
+  \end{minipage}
+\end{tcolorbox}
+\vspace{0.25cm}
+\newpage
+
+% ============================================================================
+% SLIDE 2 — IL FILO DEL PERCORSO
+% ============================================================================
+\slideheader{Il filo del percorso}{Indice}
+
+\vspace{0.15cm}
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.8cm]
+    \boxtitle{TealDark}{1 $\cdot$ Il problema diofanteo}
+    {\fontsize{12}{16.8}\selectfont Il fattore di Olds ($8x + 5y = 81$), la differenza fra soluzioni in $\mathbb{R}$, $\mathbb{Z}$ e $\mathbb{N}$ e i limiti dei tentativi ragionati.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[whitecard, height=3.8cm]
+    \boxtitle{SlateText}{2 $\cdot$ Il metodo di Eulero}
+    {\fontsize{12}{16.8}\selectfont Riduzione dei coefficienti, soluzione in $\mathbb{Z}$, terminazione dell'algoritmo ed esercizio aperto.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.8cm]
+    \boxtitle{TealDark}{3 $\cdot$ Richiami dal Cap. 1}
+    {\fontsize{12}{16.8}\selectfont Sviluppo finito via algoritmo di Euclide, scelta della parità di $n$ (Teor. 1.2) e identità delle ridotte (Teor. 1.4).}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.48cm}
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[whitecard, height=3.8cm]
+    \boxtitle{SlateText}{4 $\cdot$ Il caso base $ax - by = \pm 1$}
+    {\fontsize{12}{16.8}\selectfont La penultima ridotta come soluzione particolare, passaggio alla famiglia generale e tre modi per il segno $-1$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.8cm]
+    \boxtitle{TealDark}{5 $\cdot$ Il caso generale}
+    {\fontsize{12}{16.8}\selectfont Estensione a $ax \pm by = c$, criterio del M.C.D. per $Ax \pm By = \pm C$ e procedura risolutiva completa.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.8cm]
+    \boxtitle{CoralDark}{6 $\cdot$ I cinque marinai e sintesi}
+    {\fontsize{12}{16.8}\selectfont Il celebre rompicapo delle noci di cocco ($1024x - 15\,625y = 8404$) e lo sguardo d'insieme sui tre metodi.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 3 — CHE COS'È UN'EQUAZIONE DIOFANTEA? (Olds §2.1)
+% ============================================================================
+\slideheader{Equazioni diofantee: il problema del fattore}{Olds §2.1}
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+  \begin{tcolorbox}[oldsbox]
+    \oldstag{p.\,41}
+    \centering
+    \includegraphics[width=\linewidth]{estratti_olds/olds_2_1_fattore.png}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+  \begin{tcolorbox}[whitecard]
+    \boxtitle{TealDark}{Traduzione in equazione lineare}
+    {\fontsize{12}{16.6}\selectfont Indicando con $x$ il numero delle mucche e con $y$ quello dei maiali:}
+    \vspace{0.18cm}
+    \begin{center}
+      {\fontsize{13.5}{18}\selectfont $80\,000x + 50\,000y = 810\,000$}\\[0.1cm]
+      {\fontsize{15.5}{19}\selectfont $\Updownarrow$}\\[0.08cm]
+      {\fontsize{16.5}{20}\selectfont\color{TealDark} $\mathbf{8x + 5y = 81}$}
+    \end{center}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.34cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.8cm]
+    \boxtitle{TealDark}{In $\mathbb{R}$: equazione indeterminata}
+    {\fontsize{12}{16.6}\selectfont
+    Se non poniamo restrizioni su $x$ e $y$, possiamo scegliere qualunque valore reale per $x$ e ricavare subito $y$: ad esempio per $x = \dfrac{1}{2}$ otteniamo $4 + 5y = 81$, cioè $y = \dfrac{77}{5}$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.8cm]
+    \boxtitle{CoralDark}{In $\mathbb{Z}$ (e $\mathbb{N}$): equazione diofantea}
+    {\fontsize{12}{16.6}\selectfont
+    Il fattore non può comprare mezza mucca: le soluzioni devono essere \textbf{intere} (e qui anche non negative). Queste equazioni si chiamano \textit{diofantee} in onore di Diofanto di Alessandria (III sec. d.C.).}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 4 — PRIMO APPROCCIO: TENTATIVI RAGIONATI (Olds §2.1)
+% ============================================================================
+\slideheader{Primo approccio: i tentativi ragionati}{Olds §2.1}
+
+{\fontsize{12.8}{17.8}\selectfont
+Come osserva Olds, non c'è nulla di male nell'affrontare un'equazione semplice con intelligenti congetture. Riscrivendo $8x + 5y = 81$ nella forma $81 - 8x = 5y$, ci basta cercare i valori interi non negativi di $x$ per i quali $81 - 8x$ risulti un multiplo non negativo di $5$.}
+
+\vspace{0.35cm}
+\begin{tcolorbox}[whitecard]
+  {\fontsize{12.5}{17.5}\selectfont
+  Poiché $8x \le 81$, gli unici candidati possibili sono $x \in \{0, 1, 2, \dots, 10\}$. Controllandoli uno per uno funzionano soltanto due valori:}
+  \vspace{0.18cm}
+  \[
+    \begin{aligned}
+      x = 2 &\implies 81 - 8\cdot 2 = 65 = 5\cdot 13 = 5y \implies (x, y) = (2, 13), \\
+      x = 7 &\implies 81 - 8\cdot 7 = 25 = 5\cdot 5 = 5y \implies (x, y) = (7, 5).
+    \end{aligned}
+  \]
+\end{tcolorbox}
+
+\vspace{0.35cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.6cm]
+    \boxtitle{TealDark}{Risposta al problema}
+    {\fontsize{12.2}{16.8}\selectfont Il fattore può aver comprato \textbf{2 mucche e 13 maiali}, oppure \textbf{7 mucche e 5 maiali}.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.6cm]
+    \boxtitle{CoralDark}{Limite del metodo}
+    {\fontsize{12.2}{16.8}\selectfont Comodo con numeri piccoli, ma non è sistematico e diventa impraticabile non appena i coefficienti sono grandi.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 5 — METODO DI EULERO: IDEA E PRIMA RIDUZIONE (Olds §2.2)
+% ============================================================================
+\slideheader{Il metodo di Eulero: idea e prima riduzione}{Olds §2.2}
+
+{\fontsize{12.8}{17.8}\selectfont
+Nel suo celebre trattato \textit{Algebra} (1770), Eulero collega le soluzioni intere di $8x + 5y = 81$ a quelle di un'equazione analoga ma con coefficienti progressivamente più piccoli. Risolviamo rispetto alla variabile con il \textbf{coefficiente minore} ($y$) ed estraiamo i massimi multipli di $5$ in $81 = 5\cdot 16 + 1$ e $8 = 5\cdot 1 + 3$:}
+
+\vspace{0.35cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14.5}{19}\selectfont
+  \[
+    y = \frac{81 - 8x}{5}
+      = \frac{(5\cdot 16 + 1) - (5\cdot 1 + 3)x}{5}
+      = (16 - x) + \underbrace{\frac{1 - 3x}{5}}_{\textstyle =\, t}
+  \]}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.15cm]
+    \boxtitle{TealDark}{Condizione di interezza}
+    {\fontsize{12.2}{16.8}\selectfont
+    Poiché sia $x$ sia $y$ devono essere interi ($x, y \in \mathbb{Z}$), anche la frazione residua $t = \dfrac{1 - 3x}{5}$ deve essere un numero intero.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.15cm]
+    \boxtitle{CoralDark}{Nuova equazione ridotta}
+    {\fontsize{11.8}{16}\selectfont I coefficienti scendono da $(8, 5)$ a $(3, 5)$:}
+    {\fontsize{15}{19}\selectfont\[
+      \mathbf{3x + 5t = 1}
+    \]}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 6 — METODO DI EULERO: SECONDA RIDUZIONE E SOLUZIONE GENERALE (Olds §2.2)
+% ============================================================================
+\slideheader{Metodo di Eulero: seconda riduzione e soluzione}{Olds §2.2}
+
+{\fontsize{12.8}{17.8}\selectfont
+Riduciamo allo stesso modo $3x + 5t = 1$, isolando ora la variabile col coefficiente minore ($x$) e scrivendo $5 = 2\cdot 3 - 1$:}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14}{18.5}\selectfont
+  \[
+    x = \frac{1 - 5t}{3}
+      = \frac{1 - (2\cdot 3 - 1)t}{3}
+      = -2t + \underbrace{\frac{t + 1}{3}}_{\textstyle =\, u}
+    \qquad \Longrightarrow \qquad t = 3u - 1 \quad (u \in \mathbb{Z})
+  \]}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+{\fontsize{12.5}{17.5}\selectfont
+Non ci sono più denominatori: per ogni intero $u$, anche $t = 3u - 1$ è intero. Sostituendo a ritroso in $x = -2t + u$ e in $y = (16 - x) + t$ esprimiamo l'intera famiglia in funzione di $u$:}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.45\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Soluzione intera generale}
+    {\fontsize{11.6}{15.8}\selectfont Al variare di $u \in \mathbb{Z}$, tutte le soluzioni sono:}
+    {\fontsize{13.5}{17.5}\selectfont\[
+      \mathbf{x = 2 - 5u, \qquad y = 13 + 8u}
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Verifica diretta}
+    {\fontsize{12}{16.6}\selectfont
+    $8(2 - 5u) + 5(13 + 8u) = 16 - 40u + 65 + 40u = 81$,\\[0.08cm]
+    identicamente vera per ogni $u \in \mathbb{Z}$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 7 — DALLA SOLUZIONE GENERALE ALLE SOLUZIONI NON NEGATIVE (Olds §2.2)
+% ============================================================================
+\slideheader{Dalla soluzione generale alle soluzioni non negative}{Olds §2.2}
+
+{\fontsize{12.6}{17.5}\selectfont
+Al variare di $u \in \mathbb{Z}$, l'equazione $8x + 5y = 81$ ammette \textbf{infinite soluzioni intere}, che nel piano cartesiano corrispondono a tutti i punti a coordinate intere situati sulla retta:}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
+  \centering
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabular}{c|cccccc}
+    \bfseries $u$ & $-2$ & \hlsm{$-1$} & \hlsm{$0$} & $1$ & $2$ & $3$ \\
+    \hline
+    $x = 2 - 5u$ & $12$ & \hlsm{$7$} & \hlsm{$2$} & $-3$ & $-8$ & $-13$ \\
+    $y = 13 + 8u$ & $-3$ & \hlsm{$5$} & \hlsm{$13$} & $21$ & $29$ & $37$
+  \end{tabular}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
+  \begin{minipage}[c]{0.46\textwidth}
+    \boxtitle{TealDark}{Vincoli di non negatività ($x \ge 0,\; y \ge 0$)}
+    {\fontsize{12}{16.8}\selectfont
+    $2 - 5u \ge 0 \iff u \le \dfrac{2}{5} = 0{,}4$,\\[0.08cm]
+    $13 + 8u \ge 0 \iff u \ge -\dfrac{13}{8} = -1{,}625$.\\[0.1cm]
+    Unici interi ammissibili: $\mathbf{u = -1}$ e $\mathbf{u = 0}$.}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.51\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.18]
+      \draw[thick, SlateMuted, ->] (-3.5,0) -- (3.5,0) node[right, font=\small\bfseries] {$u$};
+      \foreach \x in {-3,-2,-1,0,1,2,3} {
+        \draw[SlateMuted] (\x, 0.12) -- (\x, -0.12) node[below=3pt, font=\small] {$\x$};
+      }
+      \draw[line width=3pt, TealPrimary] (-1.625,0) -- (0.4,0);
+      \draw[CoralAccent, thick] (-1.625, 0.28) -- (-1.625, -0.12);
+      \node[above=5pt, font=\footnotesize\bfseries, text=CoralDark] at (-1.625, 0.15) {$-\frac{13}{8}$};
+      \draw[CoralAccent, thick] (0.4, 0.28) -- (0.4, -0.12);
+      \node[above=5pt, font=\footnotesize\bfseries, text=CoralDark] at (0.4, 0.15) {$\frac{2}{5}$};
+      \fill[TealDark] (-1,0) circle (3.2pt);
+      \fill[TealDark] (0,0) circle (3.2pt);
+      \node[below=18pt, font=\footnotesize\bfseries, text=TealDark] at (-0.5, 0) {$(7,5)$ e $(2,13)$};
+    \end{tikzpicture}
+  \end{minipage}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 8 — OSSERVAZIONI CRITICHE SUL METODO DI EULERO (Olds §2.2, p. 45)
+% ============================================================================
+\slideheader{Osservazioni critiche sul metodo di Eulero}{Olds §2.2}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+  \begin{tcolorbox}[oldsbox, height=6.65cm]
+    \oldstag{p.\,45}
+    \centering
+    \includegraphics[width=0.91\linewidth]{estratti_olds/olds_2_2_osservazioni.png}\par
+    \vspace{0.14cm}
+    \RaggedRight{\fontsize{10.8}{15}\selectfont\color{SlateMuted}
+    Con $8 = 5\cdot 2 - 2$ si ha $y = (16 - 2x) + \frac{1+2x}{5}$ e si giunge più in fretta alla stessa famiglia ($x = 2 + 5u$, $y = 13 - 8u$).}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=6.65cm]
+    \boxtitle{CoralDark}{E se l'equazione è impossibile?}
+    {\fontsize{12}{16.8}\selectfont
+    Nel Problema 2.2 (n.\,2, p.\,45) Olds propone l'equazione indeterminata $6x + 15y = 17$.\\[0.16cm]
+    Il primo membro è sempre divisibile per $3$, mentre $17$ non lo è. Applicando ugualmente il metodo di Eulero:
+    \[
+      x = (2 - 2y) + \frac{5 - 3y}{6} = (2 - 2y) + t \implies 3(2t + y) = 5,
+    \]
+    si giunge inevitabilmente a una contraddizione intera!}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.3cm}
+\begin{tcolorbox}[tealbox, top=7pt, bottom=7pt]
+  {\fontsize{12}{16.4}\selectfont
+  \textbf{Una domanda naturale:} siamo sicuri che questa discesa sui coefficienti finisca sempre, e in che modo ci accorgiamo che l'algoritmo è arrivato al termine?}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 9 — QUANDO TERMINA IL METODO DI EULERO?
+% ============================================================================
+\slideheader{Quando termina il metodo di Eulero?}{Terminazione}
+
+{\fontsize{12.6}{17.5}\selectfont
+Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in valore assoluto). Dividendo il coefficiente maggiore $a$ per il minore $b$ ($0 < b < a$), sostituiamo la coppia $(a, b)$ con $(b, r)$ dove $0 \le r < b$ (oppure $|r| \le b/2 < b$ usando resti negativi):}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14}{18.5}\selectfont
+  $|a| > |b| > |r_1| > |r_2| > \dots \ge 0$}\\[0.14cm]
+  {\fontsize{12}{16.5}\selectfont\color{SlateMuted}
+  È una successione strettamente decrescente di interi non negativi — la \textbf{stessa discesa dell'algoritmo di Euclide}. Per il \textbf{principio del buon ordinamento} di $\mathbb{N}$, il procedimento \textbf{deve terminare} in un numero finito di passi.}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.85cm]
+    \boxtitle{TealDark}{Esito 1: coefficiente $1$ (denominatore sparito)}
+    {\fontsize{11.8}{16.4}\selectfont
+    Se $(a, b) = 1$ (o se $d = (a, b)$ divide anche il termine noto e si semplifica), si arriva a un'equazione in cui un'incognita ha \textbf{coefficiente $1$}.\\[0.14cm]
+    L'ultima variabile diventa un \textbf{parametro intero libero} $u \in \mathbb{Z}$ e la sostituzione a ritroso genera \textbf{infinite soluzioni}.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.85cm]
+    \boxtitle{CoralDark}{Esito 2: divisore $d > 1$ incompatibile}
+    {\fontsize{11.8}{16.4}\selectfont
+    Se $d = (a, b) > 1$ \textbf{non divide} il termine noto $c$, la discesa si arresta su un multiplo di $d$ uguale a un intero non divisibile per $d$ (come $3(2t + y) = 5$ per $6x + 15y = 17$).\\[0.14cm]
+    L'algoritmo termina segnalando che \textbf{non esistono soluzioni intere}.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 10 — ESEMPIO APERTO: IL PROBLEMA DEI DUE RESTI (Olds §2.2, Es. 7)
+% ============================================================================
+\slideheader{Esempio aperto: il problema dei due resti}{Esercizio}
+
+\begin{tcolorbox}[oldsbox]
+  \oldstag{p.\,46 — Problemi 2.2}
+  \centering
+  \includegraphics[width=0.68\linewidth]{estratti_olds/olds_2_2_problema7.png}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[whitecard, height=5.35cm]
+    \boxtitle{TealDark}{Impostazione del problema}
+    {\fontsize{12}{16.6}\selectfont
+    Le due condizioni sul resto della divisione euclidea si scrivono:
+    \[
+      N = 20x + 2, \qquad N = 30y + 12 \quad (x, y \in \mathbb{Z}).
+    \]
+    Uguagliandole si ottiene l'equazione diofantea lineare:
+    \[
+      \color{TealDark}\mathbf{20x - 30y = 10}.
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.35cm]
+    \boxtitle{CoralDark}{Punti da esplorare insieme}
+    {\fontsize{11.6}{16.2}\selectfont
+    $\bullet$ Qual è il ruolo del fattore comune tra $20$, $30$ e $10$?\\[0.18cm]
+    $\bullet$ Come procede il metodo di Eulero (sia semplificando prima, sia senza semplificare)?\\[0.18cm]
+    $\bullet$ Qual è il \textbf{più piccolo} numero intero positivo $N$ che soddisfa il problema, e come sono fatti tutti gli altri?}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 11 — SVOLGIMENTO: 20x - 30y = 10 E LA FAMIGLIA DI N
+% ============================================================================
+\slideheader{Svolgimento: $20x - 30y = 10$ e la famiglia di $N$}{Svolgimento}
+
+\begin{minipage}[t]{0.51\textwidth}
+  \begin{tcolorbox}[whitecard, height=5.65cm]
+    \boxtitle{TealDark}{1. Riduzione e passo di Eulero}
+    {\fontsize{12}{16.6}\selectfont
+    Notiamo che $d = (20, 30) = 10$ divide anche il termine noto $10$; dividendo tutto per $10$ otteniamo $2x - 3y = 1$.\\[0.12cm]
+    Isolando la variabile col coefficiente minore ($x$):
+    \[
+      x = \frac{1 + 3y}{2} = y + \underbrace{\frac{1 + y}{2}}_{\textstyle =\, u} \implies y = 2u - 1 \;\; (u \in \mathbb{Z}).
+    \]
+    Sostituendo a ritroso: $\mathbf{x = (2u - 1) + u = 3u - 1}$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.65cm]
+    \boxtitle{CoralDark}{E senza dividere prima per $10$?}
+    {\fontsize{12}{16.6}\selectfont
+    Applicando Eulero direttamente a $20x - 30y = 10$:
+    \[
+      x = \frac{10 + 30y}{20} = y + \frac{10 + 10y}{20} = y + u
+    \]
+    si ottiene $10(2u - y) = 10$.\\[0.14cm]
+    Diversamente da $6x + 15y = 17$, qui il fattore $10$ \textbf{si semplifica} e l'algoritmo termina comunque su $y = 2u - 1$!}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.3cm}
+\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
+  \boxtitle{TealDark}{2. Ricostruzione di $N$ e verifica}
+  {\fontsize{12.2}{16.8}\selectfont
+  Sostituendo $x = 3u - 1$ in $N = 20x + 2$ (o $y = 2u - 1$ in $N = 30y + 12$) si trova $\mathbf{N = 60u - 18}$ ($u \in \mathbb{Z}$), con passo $60 = \operatorname{mcm}(20, 30)$.\\[0.08cm]
+  Per $u = 1$ si ottiene il minimo positivo $\mathbf{N = 42}$ ($42 = 20\cdot 2 + 2 = 30\cdot 1 + 12$); per $u = 2$ si ha $\mathbf{N = 102}$; in generale $N = 42 + 60k$ ($k \in \mathbb{Z}$).}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 9 — RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1–1.2)
+% ============================================================================
+\slideheader{Richiamo dal Capitolo 1: sviluppo finito e parità}{Cap. 1}
+
+\begin{minipage}[c]{0.40\textwidth}
+  \begin{tcolorbox}[whitecard]
+    \boxtitle{TealDark}{Esempio di sviluppo pari ($n = 6$)}
+    \begin{center}
+      {\fontsize{12}{14}\selectfont
+      \[
+        \frac{205}{93} = 2 + \cfrac{1}{4 + \cfrac{1}{1 + \cfrac{1}{8 + \cfrac{1}{1 + \cfrac{1}{1}}}}}
+      \]}
+      {\small\color{SlateMuted} $[2, 4, 1, 8, 2] = [2, 4, 1, 8, 1, 1]$}
+    \end{center}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+  \begin{tcolorbox}[tealbox]
+    \boxtitle{TealDark}{Teorema 1.1 (Sviluppo finito di un razionale)}
+    {\fontsize{12}{16.4}\selectfont
+    Ogni frazione continua aritmetica limitata $[a_1, a_2, \dots, a_n]$ è un numero razionale e, viceversa, ogni razionale $p/q$ si sviluppa in forma finita tramite l'\textbf{algoritmo di Euclide}.}
+  \end{tcolorbox}
+  \vspace{0.28cm}
+  \begin{tcolorbox}[oldsbox]
+    \oldstag{p.\,24}
+    \centering
+    \includegraphics[width=0.98\linewidth]{estratti_olds/olds_teorema_1_2.png}\par
+    \vspace{0.14cm}
+    {\fontsize{11.5}{16}\selectfont\color{TealDark}
+    $[a_1, \dots, a_n] = [a_1, \dots, a_n - 1, 1] \quad (\text{se } a_n > 1)$\\[0.06cm]
+    $[a_1, \dots, a_{n-1}, 1] = [a_1, \dots, a_{n-1} + 1] \quad (\text{se } a_n = 1)$}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 10 — RICHIAMO CAP. 1: LE RIDOTTE E IL TEOREMA 1.4 (Olds Teoremi 1.3–1.5)
+% ============================================================================
+\slideheader{Richiamo dal Capitolo 1: le ridotte e il Teorema 1.4}{Cap. 1}
+
+\noindent
+\begin{minipage}[c]{0.47\textwidth}
+  \begin{tcolorbox}[oldsbox]
+    \oldstag{p.\,29}
+    \centering
+    \includegraphics[width=0.98\linewidth]{estratti_olds/olds_teorema_1_3.png}\par
+    \vspace{0.18cm}
+    \RaggedRight{\fontsize{11.2}{15.4}\selectfont\color{SlateMuted}
+    Ponendo convenzionalmente $p_{-1} = 0$, $p_0 = 1$, $q_{-1} = 1$, $q_0 = 0$, le ricorrenze (1.28) valgono già da $i = 1$ in poi e organizzano i calcoli in tabella.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\textwidth}
+  \begin{tcolorbox}[oldsbox, colframe=TealPrimary!65!white]
+    \oldstag{p.\,35}
+    \centering
+    \includegraphics[width=0.98\linewidth]{estratti_olds/olds_teorema_1_4.png}
+  \end{tcolorbox}
+  \vspace{0.28cm}
+  \begin{tcolorbox}[oldsbox]
+    \oldstag{p.\,36}
+    \centering
+    \includegraphics[width=0.98\linewidth]{estratti_olds/olds_corollario_1_5.png}
+  \end{tcolorbox}
+  \vspace{0.22cm}
+  \begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
+    {\fontsize{11.4}{15.5}\selectfont
+    \textbf{Conseguenza immediata:} ogni divisore comune di $p_i$ e $q_i$ divide $(-1)^i$, quindi $(p_i, q_i) = 1$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 11 — IL CASO BASE: ax - by = 1 (Olds §2.3, Teorema 2.1)
+% ============================================================================
+\slideheader{Il caso base: l'equazione $ax - by = 1$ (Teorema 2.1)}{Olds §2.3}
+
+\begin{tcolorbox}[oldsbox]
+  \oldstag{p.\,47}
+  \centering
+  \includegraphics[width=0.72\linewidth]{estratti_olds/olds_teorema_2_1.png}
+\end{tcolorbox}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[peachbox, top=7pt, bottom=7pt]
+  \boxtitle{CoralDark}{Condizione necessaria: $(a, b) = 1$}
+  {\fontsize{12}{16.6}\selectfont
+  Se un intero $d > 1$ dividesse sia $a$ sia $b$, allora $d$ dividerebbe anche $ax - by = 1$, il che è impossibile. Il Teorema 2.1 dimostra che essere coprimi è anche sufficiente e garantisce infinite soluzioni intere.}
+\end{tcolorbox}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
+  \boxtitle{TealDark}{Impostazione tramite frazioni continue}
+  {\fontsize{12}{16.6}\selectfont
+  Sviluppiamo $a/b = [a_1, a_2, \dots, a_{n-1}, a_n]$ e consideriamo le ultime due ridotte $c_{n-1} = \dfrac{p_{n-1}}{q_{n-1}}$ e $c_n = \dfrac{p_n}{q_n} = \dfrac{a}{b}$. Poiché sia $a/b$ sia $p_n/q_n$ sono frazioni positive ai minimi termini (per $(a, b) = 1$ e il Corollario 1.5), segue necessariamente che $\mathbf{p_n = a}$ e $\mathbf{q_n = b}$.}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 12 — LA PENULTIMA RIDOTTA FORNISCE LA SOLUZIONE PARTICOLARE (Olds §2.3)
+% ============================================================================
+\slideheader{La penultima ridotta fornisce la soluzione particolare}{Olds §2.3}
+
+{\fontsize{12.8}{17.8}\selectfont
+Le ultime due ridotte $c_{n-1} = p_{n-1}/q_{n-1}$ e $c_n = a/b$ sono la chiave dell'intera costruzione: sostituendo $p_n = a$ e $q_n = b$ nel \textbf{Teorema 1.4} ($p_n q_{n-1} - q_n p_{n-1} = (-1)^n$) si ottiene subito:}
+
+\vspace{0.32cm}
+\begin{tcolorbox}[tealbox]
+  \centering
+  {\fontsize{16.5}{21}\selectfont\color{TealDark} $\mathbf{a\,q_{n-1} - b\,p_{n-1} = (-1)^n}$}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[whitecard, height=5.35cm]
+    \boxtitle{TealDark}{Caso $n$ pari $\implies (-1)^n = +1$}
+    {\fontsize{12}{16.6}\selectfont
+    L'identità diventa direttamente
+    \[
+      a\,q_{n-1} - b\,p_{n-1} = 1.
+    \]
+    Confrontando con $ax - by = 1$, leggiamo immediatamente una \textbf{soluzione particolare}:
+    \[
+      x_0 = q_{n-1}, \qquad y_0 = p_{n-1}.
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.35cm]
+    \boxtitle{CoralDark}{E se lo sviluppo iniziale ha $n$ dispari?}
+    {\fontsize{12}{16.6}\selectfont
+    Sfruttiamo il \textbf{Teorema 1.2} per rendere pari il numero dei quozienti parziali:
+    \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{4pt}\setlength{\parsep}{0pt}
+      \item se $a_n > 1$: $[a_1, \dots, a_{n-1}, a_n - 1, 1]$;
+      \item se $a_n = 1$: $[a_1, \dots, a_{n-2}, a_{n-1} + 1]$.
+    \end{itemize}
+    Ricalcolando la nuova penultima ridotta $p_{n-1}/q_{n-1}$, l'uguaglianza con $+1$ è nuovamente soddisfatta.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 13 — DALLA SOLUZIONE PARTICOLARE ALLA SOLUZIONE GENERALE (Olds §2.3)
+% ============================================================================
+\slideheader{Dalla soluzione particolare alla soluzione generale}{Olds §2.3}
+
+{\fontsize{12.8}{17.8}\selectfont
+Trovata una soluzione particolare $(x_0, y_0)$ di $ax - by = 1$, come determiniamo \textbf{tutte} le altre soluzioni intere $(x, y)$? Sottraendo $ax_0 - by_0 = 1$ da $ax - by = 1$ otteniamo:}
+
+\vspace{0.25cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{15}{19}\selectfont $a(x - x_0) = b(y - y_0)$}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[tealbox, height=5.4cm]
+    \boxtitle{TealDark}{Dimostrazione della necessità}
+    {\fontsize{12}{16.6}\selectfont
+    L'uguaglianza mostra che $b$ divide $a(x - x_0)$. Poiché $(a, b) = 1$, $b$ non ha divisori comuni con $a$ e deve dunque dividere $(x - x_0)$: esiste un intero $t$ tale che
+    \[
+      x - x_0 = tb \implies \mathbf{x = x_0 + tb}.
+    \]
+    Sostituendo in $a(tb) = b(y - y_0)$ e semplificando per $b$ si ricava $y - y_0 = ta$, ossia $\mathbf{y = y_0 + ta}$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.4cm]
+    \boxtitle{CoralDark}{Verifica della sufficienza}
+    {\fontsize{12}{16.6}\selectfont
+    Viceversa, per qualunque intero $t = 0, \pm 1, \pm 2, \dots$, sostituendo $(x_0 + tb,\; y_0 + ta)$ si ha:
+    \[
+      \begin{aligned}
+        ax - by &= a(x_0 + tb) - b(y_0 + ta) \\
+                &= (ax_0 - by_0) + tab - tab = 1.
+      \end{aligned}
+    \]
+    I termini in $t$ si elidono sempre!}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 17–24 — ESEMPIO SVOLTO: 205x - 93y = 1 (Olds §2.3, Esempio 1)
+% Sequenza progressiva del riempimento della tabella con le frecce di Olds
+% ============================================================================
+
+% --- SLIDE 17 (Passo 0: impostazione tabella) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{0}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[tealbox, height=2.85cm]
+  \boxtitle{TealDark}{Passo 0 — Impostazione della tabella (Olds, Cap. 1, Tabella 1, p. 33)}
+  {\fontsize{11.8}{16.2}\selectfont
+  Scriviamo i quozienti parziali $a_1, \dots, a_6$ e i valori iniziali $(p_{-1}, p_0) = (0, 1)$, $(q_{-1}, q_0) = (1, 0)$.\\[0.10cm]
+  In ogni colonna $i = 1, \dots, 6$ seguiremo le frecce di Olds: \textbf{moltiplica in diagonale} ($\swarrow$) per $a_i$ e \textbf{somma a sinistra} ($\leftarrow$).}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 18 (Passo 1: calcolo di p_1 e q_1) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{1}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Passo $i = 1$: numeratore $p_1$}
+    {\fontsize{12}{16.4}\selectfont
+    $p_1 = a_1 p_0 + p_{-1} = 2\cdot 1 + 0 = \mathbf{2}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{TealPrimary}{2}{1}{0}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Passo $i = 1$: denominatore $q_1$}
+    {\fontsize{12}{16.4}\selectfont
+    $q_1 = a_1 q_0 + q_{-1} = 2\cdot 0 + 1 = \mathbf{1}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{CoralAccent}{2}{0}{1} \hfill {\small $\Rightarrow c_1 = \frac{2}{1}$}}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 19 (Passo 2: calcolo di p_2 e q_2) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{2}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Passo $i = 2$: numeratore $p_2$}
+    {\fontsize{12}{16.4}\selectfont
+    $p_2 = a_2 p_1 + p_0 = 4\cdot 2 + 1 = \mathbf{9}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{TealPrimary}{4}{2}{1}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Passo $i = 2$: denominatore $q_2$}
+    {\fontsize{12}{16.4}\selectfont
+    $q_2 = a_2 q_1 + q_0 = 4\cdot 1 + 0 = \mathbf{4}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{CoralAccent}{4}{1}{0} \hfill {\small $\Rightarrow c_2 = \frac{9}{4}$}}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 20 (Passo 3: calcolo di p_3 e q_3) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{3}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Passo $i = 3$: numeratore $p_3$}
+    {\fontsize{12}{16.4}\selectfont
+    $p_3 = a_3 p_2 + p_1 = 1\cdot 9 + 2 = \mathbf{11}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{TealPrimary}{1}{9}{2}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Passo $i = 3$: denominatore $q_3$}
+    {\fontsize{12}{16.4}\selectfont
+    $q_3 = a_3 q_2 + q_1 = 1\cdot 4 + 1 = \mathbf{5}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{CoralAccent}{1}{4}{1} \hfill {\small $\Rightarrow c_3 = \frac{11}{5}$}}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 21 (Passo 4: calcolo di p_4 e q_4) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{4}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Passo $i = 4$: numeratore $p_4$}
+    {\fontsize{12}{16.4}\selectfont
+    $p_4 = a_4 p_3 + p_2 = 8\cdot 11 + 9 = \mathbf{97}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{TealPrimary}{8}{11}{9}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Passo $i = 4$: denominatore $q_4$}
+    {\fontsize{12}{16.4}\selectfont
+    $q_4 = a_4 q_3 + q_2 = 8\cdot 5 + 4 = \mathbf{44}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{CoralAccent}{8}{5}{4} \hfill {\small $\Rightarrow c_4 = \frac{97}{44}$}}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 22 (Passo 5: la penultima ridotta!) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{5}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Passo $i = 5$ (penultima ridotta!): $p_5$}
+    {\fontsize{12}{16.4}\selectfont
+    $p_5 = a_5 p_4 + p_3 = 1\cdot 97 + 11 = \mathbf{108} = y_0$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{TealPrimary}{1}{97}{11}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Passo $i = 5$ (penultima ridotta!): $q_5$}
+    {\fontsize{12}{16.4}\selectfont
+    $q_5 = a_5 q_4 + q_3 = 1\cdot 44 + 5 = \mathbf{49} = x_0$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{CoralAccent}{1}{44}{5} \hfill {\small $\Rightarrow c_5 = \frac{108}{49}$}}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 23 (Passo 6: chiusura e controllo incorporato) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{6}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Passo $i = 6$: verifica su $p_6 = a$}
+    {\fontsize{12}{16.4}\selectfont
+    $p_6 = a_6 p_5 + p_4 = 1\cdot 108 + 97 = \mathbf{205}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{TealPrimary}{1}{108}{97}}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Passo $i = 6$: verifica su $q_6 = b$}
+    {\fontsize{12}{16.4}\selectfont
+    $q_6 = a_6 q_5 + q_4 = 1\cdot 49 + 44 = \mathbf{93}$\\[0.12cm]
+    {\small\color{SlateMuted} Frecce di Olds:} \quad \oldsarrow{CoralAccent}{1}{49}{44} \hfill {\small $\Rightarrow c_6 = \frac{205}{93} = \frac{a}{b}$}}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% --- SLIDE 24 (Tabella completa, soluzione generale e verifica) ---
+\slideheader{Esempio svolto: $205x - 93y = 1$}{Olds §2.3}
+
+{\fontsize{12.2}{16.6}\selectfont
+Poiché $205 = 5\cdot 41$ e $93 = 3\cdot 31$, i due numeri sono coprimi: $(205, 93) = 1$. Lo sviluppo naturale $205/93 = [2, 4, 1, 8, 2]$ ha $n = 5$ (dispari); lo riscriviamo con $n = 6$ (pari) come $[2, 4, 1, 8, 1, 1]$:}
+
+\vspace{0.18cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  \centering
+  \convergenttable{7}
+\end{tcolorbox}
+
+\vspace{0.18cm}
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[tealbox, height=2.85cm]
+    \boxtitle{TealDark}{Soluzione generale}
+    {\fontsize{11.8}{16}\selectfont
+    Dalla penultima ridotta $c_5 = \frac{108}{49}$ leggiamo $x_0 = q_5 = 49$ e $y_0 = p_5 = 108$:}\par\vspace{0.16cm}
+    {\centering\fontsize{12.2}{16}\selectfont $\mathbf{x = 49 + 93t, \qquad y = 108 + 205t \qquad (t \in \mathbb{Z}).}$\par}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=2.85cm]
+    \boxtitle{CoralDark}{Verifica numerica}
+    {\fontsize{11.4}{15.6}\selectfont
+    Per $t = 0$: $205(49) - 93(108) = 10\,045 - 10\,044 = 1$.\\[0.10cm]
+    Per $t = 1$: $(142, 313) \implies 205(142) - 93(313) = 29\,110 - 29\,109 = 1$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 25 — ax - by = -1: MODO 1 (SVILUPPO DISPARI) (Olds §2.3, Es. 2)
+% ============================================================================
+\slideheader{L'equazione $ax - by = -1$: Modo 1 (sviluppo dispari)}{Olds §2.3}
+
+{\fontsize{12.4}{17.0}\selectfont
+Per risolvere $ax - by = -1$ con $(a, b) = 1$ (esempio: $205x - 93y = -1$), sviluppiamo $a/b$ con un numero \textbf{dispari} $n$ di quozienti parziali, così $(-1)^n = -1$ e l'identità $a\,q_{n-1} - b\,p_{n-1} = -1$ fornisce subito $(x_0, y_0) = (q_{n-1}, p_{n-1})$:}
+
+\vspace{0.24cm}
+\begin{tcolorbox}[whitecard, left=10pt, right=10pt, top=8pt, bottom=8pt]
+  \centering
+  {\small\color{SlateMuted} Sviluppo naturale di $205/93 = [2, 4, 1, 8, 2]$ ($n = 5$, dispari):}\\[0.14cm]
+  \renewcommand{\arraystretch}{1.38}
+  \begin{tabular}{c|cc|ccccc}
+    \bfseries $i$ & $-1$ & $0$ & $1$ & $2$ & $3$ & \hl{$4$} & $5$ \\
+    \hline
+    $a_i$ & & & $2$ & $4$ & $1$ & \hl{$8$} & $2$ \\
+    $p_i$ & $0$ & $1$ & $2$ & $9$ & $11$ & \hl{$97$} & $205$ \\
+    $q_i$ & $1$ & $0$ & $1$ & $4$ & $5$ & \hl{$44$} & $93$ \\
+    \hline
+    $c_i = \frac{p_i}{q_i}$ & & & $\frac{2}{1}$ & $\frac{9}{4}$ & $\frac{11}{5}$ & \hl{$\frac{97}{44}$} & $\frac{205}{93}$
+  \end{tabular}
+\end{tcolorbox}
+
+\vspace{0.24cm}
+\begin{minipage}[t]{0.53\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.05cm]
+    \boxtitle{TealDark}{Soluzione generale ($205x - 93y = -1$)}
+    {\fontsize{11.6}{15.8}\selectfont Dalla penultima ridotta $c_4 = \frac{97}{44}$ si legge $(x_0, y_0) = (44, 97)$:}
+    {\fontsize{13}{17}\selectfont\[
+      \mathbf{x = 44 + 93t, \qquad y = 97 + 205t} \quad (t \in \mathbb{Z})
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.05cm]
+    \boxtitle{CoralDark}{Verifica diretta}
+    {\fontsize{11.4}{15.8}\selectfont
+    Per $t = 0$: $205(44) - 93(97) = 9020 - 9021 = -1$.\\[0.10cm]
+    Per $t = -1$: $(-49, -108) \implies -10\,045 + 10\,044 = -1$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 26 — ax - by = -1: MODO 2 (COMPLEMENTO) (Olds §2.3, Es. 3)
+% ============================================================================
+\slideheader{L'equazione $ax - by = -1$: Modo 2 (complemento)}{Olds §2.3}
+
+{\fontsize{12.6}{17.4}\selectfont
+Se abbiamo \textbf{già risolto} $ax - by = +1$ trovando la soluzione particolare $(x_0, y_0) = (q_{n-1}, p_{n-1})$, non serve ricalcolare una nuova tabella delle ridotte: possiamo costruire subito una soluzione particolare $(x_1, y_1)$ di $ax - by = -1$ prendendo il complemento:}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14.5}{19}\selectfont\color{TealDark}
+  $\mathbf{x_1 = b - x_0, \qquad\qquad y_1 = a - y_0}$}\\[0.18cm]
+  {\fontsize{12.5}{17}\selectfont
+  $a x_1 - b y_1 = a(b - x_0) - b(a - y_0) = ab - ab - (ax_0 - by_0) = -(ax_0 - by_0) = -1.$}
+\end{tcolorbox}
+
+\vspace{0.30cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.25cm]
+    \boxtitle{TealDark}{Applicazione a $205x - 93y = -1$}
+    {\fontsize{12}{16.6}\selectfont
+    Conoscendo già $(x_0, y_0) = (49, 108)$ dall'equazione $205x - 93y = +1$, otteniamo immediatamente:
+    \[
+      x_1 = 93 - 49 = 44, \qquad y_1 = 205 - 108 = 97.
+    \]
+    È la stessa coppia particolare $(44, 97)$ del Modo 1!}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.25cm]
+    \boxtitle{CoralDark}{Soluzione generale}
+    {\fontsize{12}{16.6}\selectfont
+    Al variare di $t = 0, \pm 1, \pm 2, \dots$:
+    \[
+      \mathbf{x = 44 + 93t, \qquad y = 97 + 205t.}
+    \]
+    Coincide esattamente con la parametrizzazione trovata sviluppando $205/93$ con $n$ dispari.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 27 — ax - by = -1: MODO 3 (CAMBIO DI SEGNO) (Olds §2.3, Es. 4)
+% ============================================================================
+\slideheader{L'equazione $ax - by = -1$: Modo 3 (cambio di segno)}{Olds §2.3}
+
+{\fontsize{12.6}{17.4}\selectfont
+C'è una terza strada ancora più diretta partendo dalla soluzione particolare $(x_0, y_0) = (49, 108)$ già nota per $205x - 93y = +1$: basta moltiplicare entrambi i membri per $-1$:}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14}{18.5}\selectfont
+  $205(49) - 93(108) = +1 \qquad \xrightarrow{\;\times\,(-1)\;} \qquad 205(-49) - 93(-108) = -1$}\\[0.18cm]
+  {\fontsize{12.2}{16.6}\selectfont\color{SlateMuted}
+  La coppia $(x_1, y_1) = (-49, -108)$ è dunque subito una soluzione particolare di $205x - 93y = -1$.}
+\end{tcolorbox}
+
+\vspace{0.30cm}
+\begin{minipage}[t]{0.47\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.55cm]
+    \boxtitle{TealDark}{Soluzione generale}
+    {\fontsize{11.8}{16.4}\selectfont
+    Al variare di $t = 0, \pm 1, \pm 2, \dots$:
+    \[
+      \mathbf{x = -49 + 93t, \qquad y = -108 + 205t.}
+    \]
+    Verifica ($t = 0$): $205(-49) - 93(-108) = -10\,045 + 10\,044 = -1$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.55cm]
+    \boxtitle{CoralDark}{Equivalenza delle parametrizzazioni (Olds, p.\,53)}
+    {\fontsize{11.8}{16.4}\selectfont
+    Le formule dei Modi 1–2 e del Modo 3 generano \textbf{esattamente le stesse coppie} $(x, y)$, ma non per i medesimi valori di $t$: sono semplicemente sfalsate di un'unità sull'indice.\\[0.14cm]
+    Esempio: $t = 2$ in $(44 + 93t,\; 97 + 205t)$ e $t = 3$ in $(-49 + 93t,\; -108 + 205t)$ danno entrambe $\mathbf{(230, 507)}$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 16 — ESTENSIONE: ax - by = c CON (a, b) = 1 (Olds §2.4)
+% ============================================================================
+\slideheader{Estensione: l'equazione $ax - by = c$ con $(a, b) = 1$}{Olds §2.4}
+
+{\fontsize{12.8}{17.8}\selectfont
+Imparato a risolvere $ax - by = 1$ con soluzione particolare $(x_0, y_0) = (q_{n-1}, p_{n-1})$, passare a un qualunque termine noto intero $c$ (positivo o negativo) richiede un solo passaggio: moltiplicando $ax_0 - by_0 = 1$ per $c$ otteniamo $a(cx_0) - b(cy_0) = c$, dunque $(cx_0, cy_0)$ è una soluzione particolare di $ax - by = c$.}
+
+\vspace{0.32cm}
+\begin{tcolorbox}[tealbox]
+  \centering
+  {\fontsize{15.5}{20}\selectfont\color{TealDark} $\mathbf{x = c\,q_{n-1} + bt, \qquad\qquad y = c\,p_{n-1} + at} \qquad (t = 0, \pm 1, \pm 2, \dots)$}
+\end{tcolorbox}
+
+\vspace{0.32cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.3cm]
+    \boxtitle{TealDark}{Esempio 1: $205x - 93y = 5$}
+    {\fontsize{12}{16.6}\selectfont
+    Moltiplicando $(49, 108)$ per $5$ si ha $(245, 540)$:
+    \[
+      x = 245 + 93t, \qquad y = 540 + 205t.
+    \]
+    Verifica ($t = 1$): $(338, 745)$ dà $205(338) - 93(745) = 69\,290 - 69\,285 = 5$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.3cm]
+    \boxtitle{CoralDark}{Esempio 2: $205x - 93y = -5$}
+    {\fontsize{12}{16.6}\selectfont
+    Moltiplicando $(49, 108)$ per $-5$ si ha $(-245, -540)$:
+    \[
+      x = -245 + 93t, \qquad y = -540 + 205t.
+    \]
+    Verifica ($t = 2$): $(-59, -130)$ dà $205(-59) - 93(-130) = -12\,095 + 12\,090 = -5$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 17 — ESTENSIONE: ax + by = c CON (a, b) = 1 (Olds §2.5)
+% ============================================================================
+\slideheader{Estensione: l'equazione $ax + by = c$ con $(a, b) = 1$}{Olds §2.5}
+
+{\fontsize{12.8}{17.6}\selectfont
+Cosa cambia se i due coefficienti positivi $a$ e $b$ sono uniti dal segno \textbf{più}? Sviluppiamo ancora $a/b$ con un numero \textbf{pari} $n$ di quozienti parziali, ottenendo $a\,q_{n-1} - b\,p_{n-1} = 1$. L'artificio consiste nel sostituire $1$ a secondo membro:}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14}{18.5}\selectfont
+  $ax + by = c\cdot 1 = c\,(a\,q_{n-1} - b\,p_{n-1}) \qquad \Longleftrightarrow \qquad a\,(c\,q_{n-1} - x) = b\,(y + c\,p_{n-1})$}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.53\textwidth}
+  \begin{tcolorbox}[tealbox, height=5.2cm]
+    \boxtitle{TealDark}{Derivazione della soluzione generale}
+    {\fontsize{12}{16.6}\selectfont
+    Poiché $(a, b) = 1$, $b$ divide $(c\,q_{n-1} - x)$: esiste dunque $t \in \mathbb{Z}$ tale che $c\,q_{n-1} - x = tb$, ossia $x = c\,q_{n-1} - tb$. Sostituendo si ottiene $a(tb) = b(y + c\,p_{n-1})$, da cui:}
+    \begin{center}
+      {\fontsize{14}{17}\selectfont\color{TealDark} $\mathbf{x = c\,q_{n-1} - tb, \qquad y = ta - c\,p_{n-1}}$}
+    \end{center}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.2cm]
+    \boxtitle{CoralDark}{Verifica diretta dei segni}
+    {\fontsize{11.8}{16.4}\selectfont
+    Sostituendo per un qualsiasi $t \in \mathbb{Z}$:
+    \[
+      \begin{aligned}
+        ax + by &= a(c\,q_{n-1} - tb) + b(ta - c\,p_{n-1}) \\
+                &= c\,(a\,q_{n-1} - b\,p_{n-1}) - tab + tab \\
+                &= c\cdot 1 = c.
+      \end{aligned}
+    \]
+    Notare che qui i passi di $x$ e $y$ hanno \textbf{segno opposto}.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 18 — ESEMPIO SVOLTO: 13x + 17y = ±300 (Olds §2.5, Esempi 1–2)
+% ============================================================================
+\slideheader{Esempio svolto: $13x + 17y = 300$ e $13x + 17y = -300$}{Olds §2.5}
+
+\begin{minipage}[c]{0.44\textwidth}
+  \begin{tcolorbox}[whitecard]
+    \boxtitle{TealDark}{Sviluppo pari di $13/17 = [0, 1, 3, 4]$}
+    \centering
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{c|cc|cccc}
+      $i$ & $-1$ & $0$ & $1$ & $2$ & \hlsm{$3$} & $4$ \\
+      \hline
+      $a_i$ & & & $0$ & $1$ & \hlsm{$3$} & $4$ \\
+      $p_i$ & $0$ & $1$ & $0$ & $1$ & \hlsm{$3$} & $13$ \\
+      $q_i$ & $1$ & $0$ & $1$ & $1$ & \hlsm{$4$} & $17$
+    \end{tabular}
+    \vspace{0.18cm}
+
+    {\small\color{SlateMuted} $c_3 = \frac{3}{4} \implies 13(4) - 17(3) = 52 - 51 = 1$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\textwidth}
+  \begin{tcolorbox}[tealbox]
+    \boxtitle{TealDark}{Caso $+300$: $13x + 17y = 300$}
+    {\fontsize{12}{16.6}\selectfont
+    Scriviamo $13x + 17y = 300(13\cdot 4 - 17\cdot 3)$, da cui $13(x - 1200) = -17(y + 900)$. Poiché $(13, 17) = 1$, $17$ divide $(x - 1200)$:
+    \[
+      x = 1200 + 17t, \qquad y = -900 - 13t \quad (t \in \mathbb{Z}).
+    \]
+    (Nota: per $t = -70$ si trova l'unica soluzione positiva $(10, 10)$.)}
+  \end{tcolorbox}
+  \vspace{0.28cm}
+  \begin{tcolorbox}[peachbox]
+    \boxtitle{CoralDark}{Caso $-300$: $13x + 17y = -300$}
+    {\fontsize{12}{16.6}\selectfont
+    L'analogo riordino porta a $13(x + 1200) = -17(y - 900)$, quindi $x + 1200 = 17t$ e la soluzione generale è:
+    \[
+      x = -1200 + 17t, \qquad y = 900 - 13t \quad (t \in \mathbb{Z}).
+    \]}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 19 — IL CASO GENERALE Ax ± By = ±C (Olds §2.6)
+% ============================================================================
+\slideheader{Il caso generale $Ax \pm By = \pm C$ e la risolubilità}{Olds §2.6}
+
+{\fontsize{12.8}{17.6}\selectfont
+Moltiplicando eventualmente per $-1$, ogni equazione lineare $\pm Ax \pm By = C$ si riduce a una delle due forme $Ax + By = \pm C$ oppure $Ax - By = \pm C$ con $A, B > 0$. Non tutte però hanno soluzioni intere!}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[tealbox]
+  \centering
+  {\fontsize{15}{19.5}\selectfont\color{TealDark} $\mathbf{Ax \pm By = \pm C \text{ ha soluzioni intere} \quad \Longleftrightarrow \quad d = (A, B) \text{ divide } C}$}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.65cm]
+    \boxtitle{SlateText}{Perché il criterio è necessario e sufficiente}
+    {\fontsize{12}{16.6}\selectfont
+    \textbf{Se $d \nmid C$:} il primo membro $Ax \pm By$ è sempre multiplo di $d = (A, B)$ mentre $C$ non lo è, quindi nessuna coppia intera può soddisfare l'equazione.\\[0.14cm]
+    \textbf{Se $d \mid C$:} dividiamo $A, B, C$ per $d$ ottenendo $ax \pm by = c$ con $(a, b) = 1$, equivalente all'equazione data e già risolta!}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.65cm]
+    \boxtitle{CoralDark}{Esempio svolto: $410x - 186y = 10$}
+    {\fontsize{12}{16.6}\selectfont
+    Abbiamo $410 = 2\cdot 5\cdot 41$ e $186 = 2\cdot 3\cdot 31$, quindi $d = (410, 186) = 2$. Poiché $2 \mid 10$, l'equazione è risolubile; dividendo per $2$ si riduce a $205x - 93y = 5$, che ha soluzione generale:
+    \[
+      x = 245 + 93t, \qquad y = 540 + 205t \quad (t \in \mathbb{Z}).
+    \]}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 20 — SOMMARIO: LA PROCEDURA COMPLETA (Olds §2.6, pp. 58–59)
+% ============================================================================
+\slideheader{Sommario: la procedura completa per $Ax \pm By = \pm C$}{Olds §2.6}
+
+\noindent
+\begin{minipage}[t]{0.232\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.4cm]
+    \pill{TealSoft}{TealDark}{Passo 1}\\[0.22cm]
+    \boxtitle{SlateText}{Verifica il M.C.D.}
+    {\fontsize{11.5}{16}\selectfont Calcola $d = (A, B)$. Se $d \nmid C$, l'equazione non ha soluzioni intere (\textbf{STOP}).}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.232\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.4cm]
+    \pill{TealSoft}{TealDark}{Passo 2}\\[0.22cm]
+    \boxtitle{SlateText}{Riduci per $d$}
+    {\fontsize{11.5}{16}\selectfont Dividi $A, B, C$ per $d$ ottenendo $ax + by = c$ o $ax - by = c$ con $(a, b) = 1$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.232\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.4cm]
+    \pill{TealSoft}{TealDark}{Passo 3}\\[0.22cm]
+    \boxtitle{SlateText}{Sviluppa $a/b$}
+    {\fontsize{11.5}{16}\selectfont Sviluppa $a/b$ con un numero \textbf{pari} $n$ di quozienti e leggi $p_{n-1}/q_{n-1}$ in tabella.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.232\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.4cm]
+    \pill{TealSoft}{TealDark}{Passo 4}\\[0.22cm]
+    \boxtitle{SlateText}{Parametrizza}
+    {\fontsize{11.5}{16}\selectfont Usa $a\,q_{n-1} - b\,p_{n-1} = 1$ per scrivere l'intera famiglia al variare di $t \in \mathbb{Z}$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.42cm}
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.1cm]
+    \boxtitle{TealDark}{Caso (i): $ax + by = c$ con $(a, b) = 1$}
+    {\small\color{SlateMuted} Al variare di $t = 0, \pm 1, \pm 2, \dots$:}
+    {\fontsize{14}{18}\selectfont\[
+      \mathbf{x = c\,q_{n-1} - tb, \qquad y = ta - c\,p_{n-1}}
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.1cm]
+    \boxtitle{CoralDark}{Caso (ii): $ax - by = c$ con $(a, b) = 1$}
+    {\small\color{SlateMuted} Al variare di $t = 0, \pm 1, \pm 2, \dots$:}
+    {\fontsize{14}{18}\selectfont\[
+      \mathbf{x = c\,q_{n-1} + tb, \qquad y = c\,p_{n-1} + ta}
+    \]}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 21 — MARINAI, NOCI DI COCCO E SCIMMIE: L'ENUNCIATO (Olds §2.7)
+% ============================================================================
+\slideheader{Un problema celebre: marinai, noci di cocco e scimmie}{Olds §2.7}
+
+\begin{tcolorbox}[whitecard]
+  \boxtitle{TealDark}{La storia del naufragio}
+  {\fontsize{12.4}{17.2}\selectfont
+  Cinque marinai naufragano su un'isola e raccolgono un mucchio di $x$ noci di cocco. Durante la notte il \textbf{primo marinaio} si sveglia, divide le noci in $5$ mucchi uguali, vede che \textbf{ne avanza $1$} (che getta alle scimmie), nasconde la sua parte e torna a dormire. A turno, gli altri quattro fanno esattamente lo stesso, ciascuno dando $1$ noce alle scimmie.\\[0.12cm]
+  La mattina dopo i cinque dividono le noci rimaste in $5$ mucchi uguali e \textbf{questa volta non ne avanza nessuna} (resto $0$!).}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+\begin{minipage}[t]{0.44\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.4cm]
+    \boxtitle{TealDark}{Obiettivo del problema}
+    {\fontsize{12.2}{17}\selectfont
+    Trovare il \textbf{minimo numero intero positivo $x$} di noci di cocco del mucchio originario (e il numero $y$ di noci che spettano a ciascun marinaio nella divisione finale del mattino).}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}
+  \begin{tcolorbox}[oldsbox, height=4.4cm]
+    \oldstag{p.\,62 — nota storica}
+    \centering
+    \includegraphics[width=0.98\linewidth]{estratti_olds/olds_2_7_gardner.png}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 22 — TRADUZIONE ALGEBRICA DEI 5 MARINAI (Olds §2.7)
+% ============================================================================
+\slideheader{Tradurre i cinque marinai in un'equazione diofantea}{Olds §2.7}
+
+{\fontsize{12.6}{17.4}\selectfont
+Sia $x$ il numero di noci all'inizio. Ogni marinaio toglie $1$ noce per le scimmie, prende $1/5$ del rimanente e lascia $4/5$ sul mucchio. Seguiamo passo dopo passo le noci lasciate dopo ciascuno dei cinque marinai:}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabular}{ll}
+    \textbf{Dopo il 1° marinaio:} & $\dfrac{4}{5}(x - 1) = \dfrac{4x - 4}{5}$ \\[0.1cm]
+    \textbf{Dopo il 2° marinaio:} & $\dfrac{4}{5}\!\left[\dfrac{4}{5}(x - 1) - 1\right] = \dfrac{16x - 36}{25}$ \\[0.14cm]
+    \textbf{Dopo il 3°, 4° e 5° marinaio:} & $\dfrac{64x - 244}{125} \;\longrightarrow\; \dfrac{256x - 1476}{625} \;\longrightarrow\; \color{TealDark}\mathbf{\dfrac{1024x - 8404}{3125}}$
+  \end{tabular}
+\end{tcolorbox}
+
+\vspace{0.32cm}
+\begin{tcolorbox}[tealbox]
+  \boxtitle{TealDark}{La divisione esatta del mattino conduce all'equazione diofantea}
+  {\fontsize{12.5}{17.4}\selectfont
+  Poiché l'ultimo mucchio si divide esattamente per $5$ dando $y$ noci a ciascun marinaio ($y \in \mathbb{Z}$), poniamo $\dfrac{1024x - 8404}{3125} = 5y$. Moltiplicando entrambi i membri per $3125$ otteniamo:}
+  \begin{center}
+    \vspace{-0.1cm}
+    {\fontsize{16}{20}\selectfont\color{TealDark} $\mathbf{1024x - 15\,625y = 8404}$}
+  \end{center}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 23 — LE FRAZIONI CONTINUE SU 1024x - 15625y = 8404 (Olds §2.7)
+% ============================================================================
+\slideheader{Le frazioni continue domano $1024x - 15\,625y = 8404$}{Olds §2.7}
+
+{\fontsize{12.3}{17}\selectfont
+Scomponendo in fattori primi vediamo subito che $1024 = 2^{10}$ e $15\,625 = 5^6$: dunque $(1024, 15\,625) = 1$ e l'equazione ammette soluzioni intere. Per risolvere l'equazione ausiliaria $1024x - 15\,625y = 1$, sviluppiamo $1024 / 15\,625$ con $n = 10$ (pari): $[0, 15, 3, 1, 6, 2, 1, 3, 2, 1]$.}
+
+\vspace{0.28cm}
+\begin{tcolorbox}[whitecard, left=6pt, right=6pt, top=8pt, bottom=8pt]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.45}
+  \setlength{\tabcolsep}{4.3pt}
+  \begin{tabular}{c|cc|cccccccccc}
+    \bfseries $i$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & \hlsm{$9$} & $10$ \\
+    \hline
+    $a_i$ & & & $0$ & $15$ & $3$ & $1$ & $6$ & $2$ & $1$ & $3$ & \hlsm{$2$} & $1$ \\
+    $p_i$ & $0$ & $1$ & $0$ & $1$ & $3$ & $4$ & $27$ & $58$ & $85$ & $313$ & \hlsm{$711$} & $1024$ \\
+    $q_i$ & $1$ & $0$ & $1$ & $15$ & $46$ & $61$ & $412$ & $885$ & $1297$ & $4776$ & \hlsm{$10\,849$} & $15\,625$
+  \end{tabular}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[tealbox, height=3.65cm]
+    \boxtitle{TealDark}{Soluzione particolare dell'equazione $= 1$}
+    {\fontsize{12}{16.6}\selectfont
+    La penultima ridotta $c_9 = \dfrac{711}{10\,849}$ consegna subito $(x_1, y_1) = (q_9, p_9) = (10\,849,\; 711)$:
+    \[
+      1024(10\,849) - 15\,625(711) = 11\,109\,376 - 11\,109\,375 = 1.
+    \]}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=3.65cm]
+    \boxtitle{CoralDark}{Perché qui brillano le ridotte}
+    {\fontsize{12}{16.6}\selectfont
+    Con coefficienti dell'ordine delle decine di migliaia, i tentativi sono impossibili; la tabella delle ridotte trova la soluzione in appena $10$ colonne.}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 24 — IL RISULTATO MINIMO: 3121 NOCI DI COCCO (Olds §2.7)
+% ============================================================================
+\slideheader{Il risultato minimo: $3121$ noci di cocco}{Olds §2.7}
+
+{\fontsize{12.4}{17.2}\selectfont
+Moltiplicando $(x_1, y_1) = (10\,849,\; 711)$ per $c = 8404$ troviamo una soluzione particolare di $1024x - 15\,625y = 8404$, ovvero $(x_0, y_0) = (91\,174\,996,\; 5\,975\,244)$, da cui la soluzione generale:}
+
+\vspace{0.24cm}
+\begin{tcolorbox}[whitecard]
+  \centering
+  {\fontsize{14}{18.5}\selectfont
+  $x = 91\,174\,996 + 15\,625t, \qquad\qquad y = 5\,975\,244 + 1024t \qquad (t \in \mathbb{Z})$}\\[0.14cm]
+  {\small\color{SlateMuted} Per avere $x > 0$ e $y > 0$ servono $t > -\dfrac{91\,174\,996}{15\,625} = -5835{,}1997\dots\;$ e $\;t > -\dfrac{5\,975\,244}{1024} = -5835{,}1992\dots \implies \mathbf{t_{\min} = -5835}$.}
+\end{tcolorbox}
+
+\vspace{0.28cm}
+\begin{minipage}[t]{0.49\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.25cm]
+    \boxtitle{TealDark}{Sostituzione con $t = -5835$}
+    {\fontsize{12}{16.6}\selectfont
+    \[
+      \begin{aligned}
+        x &= 91\,174\,996 - 91\,171\,875 = \mathbf{3121}, \\
+        y &= 5\,975\,244 - 5\,975\,040 = \mathbf{204}.
+      \end{aligned}
+    \]
+    All'inizio c'erano \textbf{$3121$ noci} e al mattino ciascun marinaio ne riceve \textbf{$204$}.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.25cm]
+    \boxtitle{CoralDark}{Verifica completa turno per turno}
+    {\fontsize{11.8}{16.4}\selectfont
+    \textbf{5 turni notturni (sempre resto $1$ alle scimmie):}\\
+    $3121 \to 2496 \to 1996 \to 1596 \to 1276 \to 1020$.\\[0.18cm]
+    \textbf{Mattino (resto $0$!):}\\
+    $1020 = 5 \cdot 204 + 0$ — nessuna noce avanza!}
+  \end{tcolorbox}
+\end{minipage}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 25 — SINTESI FINALE: TRE METODI, UNA STESSA STRUTTURA
+% ============================================================================
+\slideheader{Tre metodi, una stessa struttura}{Conclusione}
+
+\noindent
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.5cm]
+    \boxtitle{SlateText}{Tentativi ragionati}
+    {\fontsize{12}{16.8}\selectfont
+    Intuitivi e immediati con coefficienti piccoli: aiutano a sviluppare il senso numerico e l'attenzione ai resti, ma non forniscono una procedura generale né scalano su numeri grandi.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.5cm]
+    \boxtitle{SlateText}{Metodo di Eulero}
+    {\fontsize{12}{16.8}\selectfont
+    Esplicita in modo trasparente la discesa sui coefficienti e il nascere del parametro intero libero: è un eccellente ponte didattico verso la nozione di soluzione generale.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.5cm]
+    \boxtitle{TealDark}{Frazioni continue}
+    {\fontsize{12}{16.8}\selectfont
+    Metodo generale, sistematico e tabellare: trasforma l'algoritmo di Euclide in uno strumento capace di domare coefficienti enormi in pochi passaggi.}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.52cm}
+\begin{tcolorbox}[peachbox, top=11pt, bottom=11pt]
+  \boxtitle{CoralDark}{Da un punto di vista superiore}
+  {\fontsize{12.6}{17.6}\selectfont
+  Sotto tutti e tre gli approcci agisce la \textbf{stessa struttura aritmetica}: l'algoritmo di Euclide produce un'identità di Bézout tramite le ridotte, una soluzione particolare fissa un punto iniziale sulla retta e il parametro intero $t \in \mathbb{Z}$ genera l'intera famiglia delle soluzioni.}
+\end{tcolorbox}
+
+\slidefooter
+\newpage
+
+% ============================================================================
+% SLIDE 38 — CHIUSURA E RINGRAZIAMENTI
+% ============================================================================
+\stepcounter{slidenum}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[TealSoft, opacity=0.68] ([xshift=1.3cm, yshift=-1.1875cm]current page.north west) circle (4.6cm);
+  \fill[PeachSoft, opacity=0.70] ([xshift=5.2cm, yshift=0.0125cm]current page.north west) circle (2.2cm);
+  \fill[PeachSoft, opacity=0.62] ([xshift=-1.2cm, yshift=1.0cm]current page.south east) circle (4.2cm);
+  \fill[TealSoft, opacity=0.45] ([xshift=-5.0cm, yshift=-0.2cm]current page.south east) circle (2.0cm);
+\end{tikzpicture}
+\vspace*{\fill}
+\begin{center}
+  {\titlefont\bfseries\fontsize{44}{50}\selectfont\color{SlateText} Grazie per \color{TealPrimary}l'attenzione!}
+\end{center}
+\vspace*{\fill}
+
+\end{document}
