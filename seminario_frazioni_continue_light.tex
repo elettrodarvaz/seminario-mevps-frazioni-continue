@@ -82,8 +82,6 @@
         \else
           \fill[TealSoft, opacity=0.42] (24.7cm, 13.7875cm) circle (2.1cm);
           \fill[PeachSoft, opacity=0.42] (0.4cm, 0.35cm) circle (1.7cm);
-          \node[anchor=south west, font=\footnotesize, text=SlateMuted] at (1.35cm, 0.52cm)
-            {Frazioni Continue ed Equazioni Diofantee \,$\cdot$\, C. D. Olds, Cap. 2};
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
             {\thepage\ / 45};
         \fi
@@ -865,45 +863,50 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
 \newpage
 
 % ============================================================================
-% SLIDE 12 --- RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1--1.2)
+% SLIDE 15 --- RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1--1.2)
 % ============================================================================
 \slideheader{Richiamo dal Capitolo 1: sviluppo finito e parità}{Cap. 1}
 
-\begin{minipage}[c]{0.40\textwidth}
-  \begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
-    \boxtitle{TealDark}{Esempio di sviluppo pari ($n = 6$)}
-    \begin{center}
-      {\fontsize{11.5}{13.5}\selectfont
-      \[
-        \frac{205}{93} = 2 + \cfrac{1}{4 + \cfrac{1}{1 + \cfrac{1}{8 + \cfrac{1}{1 + \cfrac{1}{1}}}}}
-      \]}
-      {\small\color{SlateMuted} $[2, 4, 1, 8, 2] = [2, 4, 1, 8, 1, 1]$}
-    \end{center}
+\noindent
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+  \begin{tcolorbox}[whitecard, top=5pt, bottom=5pt]
+    \boxtitle{TealDark}{Da dispari ($n = 5$) a pari ($n = 6$)}
+    {\centering\fontsize{10}{11.5}\selectfont
+    $\displaystyle
+      \frac{205}{93} = 2 + \cfrac{1}{4 + \cfrac{1}{1 + \cfrac{1}{8 + \cfrac{1}{\color{CoralDark}\bm{1 + \cfrac{1}{1}}}}}}
+    $\\[0.08cm]
+    {\footnotesize\color{SlateMuted} $[2, 4, 1, 8, \bm{2}] = [2, 4, 1, 8, {\color{CoralDark}\bm{1, 1}}]$}\par}
+  \end{tcolorbox}
+  \vspace{0.18cm}
+  \begin{tcolorbox}[whitecard, colframe=CoralAccent!50!white, top=5.5pt, bottom=5.5pt, left=10pt, right=10pt]
+    \boxtitle{CoralDark}{Da dove viene l'idea operativa?}
+    {\fontsize{9.9}{13.5}\selectfont
+    $\bullet$ \textbf{Sulla frazione:} l'ultimo intero $a_n > 1$ si spezza in $\bm{a_n = (a_n - 1) + \frac{1}{1}}$ (qui $2 = 1 + \frac{1}{1}$), aggiungendo un piano e invertendo la parità.\\[0.06cm]
+    $\bullet$ \textbf{In Euclide:} nell'ultima divisione esatta \mbox{$r_{n-2} = a_n r_{n-1} + 0$} si prende quoziente $a_n - 1$ con resto $r_{n-1}$, chiudendo con $r_{n-1} = 1\cdot r_{n-1} + 0$.}
   \end{tcolorbox}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.57\textwidth}
-  \begin{tcolorbox}[tealbox, top=7pt, bottom=7pt]
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+  \begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
     \boxtitle{TealDark}{Teorema 1.1 (Sviluppo finito di un razionale)}
-    {\fontsize{11.6}{15.8}\selectfont
+    {\fontsize{11.2}{15.0}\selectfont
     Ogni frazione continua aritmetica limitata $[a_1, a_2, \dots, a_n]$ è un numero razionale e, viceversa, ogni razionale $p/q$ si sviluppa in forma finita tramite l'\textbf{algoritmo di Euclide}.}
   \end{tcolorbox}
-  \vspace{0.22cm}
-  \begin{tcolorbox}[oldsbox, top=6pt, bottom=7pt]
+  \vspace{0.18cm}
+  \begin{tcolorbox}[oldsbox, top=5.5pt, bottom=6pt]
     \oldstag{p.\,24}
-    {\rmfamily\fontsize{11.4}{15.6}\selectfont\color{SlateText}
+    {\rmfamily\fontsize{11.0}{14.8}\selectfont\color{SlateText}
     \textsc{Teorema 1.2.} \textit{Ogni numero razionale $p/q$ si può esprimere mediante una frazione continua aritmetica limitata nella quale l'ultimo termine può esser modificato in modo che il numero dei termini dello sviluppo sia pari o dispari.}}\par
-    \vspace{0.12cm}
-    {\centering\fontsize{11.2}{15.4}\selectfont\color{TealDark}
-    $[a_1, \dots, a_n] = [a_1, \dots, a_n - 1, 1] \quad (\text{se } a_n > 1)$\\[0.04cm]
+    \vspace{0.08cm}
+    {\centering\fontsize{10.7}{14.6}\selectfont\color{TealDark}
+    $[a_1, \dots, a_n] = [a_1, \dots, a_n - 1, 1] \quad (\text{se } a_n > 1)$\\[0.03cm]
     $[a_1, \dots, a_{n-1}, 1] = [a_1, \dots, a_{n-1} + 1] \quad (\text{se } a_n = 1)$\par}
   \end{tcolorbox}
+  \vspace{0.18cm}
+  \begin{tcolorbox}[peachbox, top=5.5pt, bottom=5.5pt, left=10pt, right=10pt]
+    {\fontsize{10.1}{13.6}\selectfont\color{SlateText}
+    \textbf{\color{CoralDark}Origini storiche:} dall'\textit{anthyphairesis} di \textbf{Euclide} ($\sim 300$ a.C.) a \textbf{Rafael Bombelli} (1572, approssimazione di radici quadrate), fino a \textbf{Pietro Antonio Cataldi} (1613), che introduce la prima notazione simbolica e osserva l'oscillazione alternata delle ridotte.}
+  \end{tcolorbox}
 \end{minipage}
-
-\vspace{0.22cm}
-\begin{tcolorbox}[peachbox, top=6pt, bottom=6pt, left=11pt, right=11pt]
-  {\fontsize{10.6}{14.6}\selectfont\color{SlateText}
-  \textbf{\color{CoralDark}Origini storiche:} dall'\textit{anthyphairesis} di \textbf{Euclide} ($\sim 300$ a.C.) a \textbf{Rafael Bombelli} (1572, approssimazione di radici quadrate), fino a \textbf{Pietro Antonio Cataldi} (1613), che introduce la prima notazione simbolica e osserva l'oscillazione alternata delle ridotte.}
-\end{tcolorbox}
 
 \newpage
 
