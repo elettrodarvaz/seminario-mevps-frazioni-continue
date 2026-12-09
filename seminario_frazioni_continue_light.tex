@@ -74,7 +74,7 @@
         \fill[PeachSoft, opacity=0.68] (19.7cm, -0.4cm) circle (2.3cm);
         \fill[TealSoft, opacity=0.35] (0.5cm, 13.7875cm) circle (2.5cm);
       \else
-        \ifnum\value{page}=42
+        \ifnum\value{page}=43
           \fill[TealSoft, opacity=0.68] (1.3cm, 13.1cm) circle (4.6cm);
           \fill[PeachSoft, opacity=0.70] (5.2cm, 14.3cm) circle (2.2cm);
           \fill[PeachSoft, opacity=0.62] (24.2cm, 1.0cm) circle (4.2cm);
@@ -85,7 +85,7 @@
           \node[anchor=south west, font=\footnotesize, text=SlateMuted] at (1.35cm, 0.52cm)
             {Frazioni Continue ed Equazioni Diofantee \,$\cdot$\, C. D. Olds, Cap. 2};
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
-            {\thepage\ / 42};
+            {\thepage\ / 43};
         \fi
       \fi
     \end{tikzpicture}%
@@ -133,7 +133,7 @@
 }
 
 \newcommand{\oldstag}[1]{%
-  {\titlefont\boldmath\fontsize{12.5}{15}\selectfont\color{CoralDark} Testo originale \,$\cdot$\, Olds (1968), #1}\par\vspace{0.14cm}%
+  {\titlefont\boldmath\fontsize{12.5}{15}\selectfont\color{CoralDark} Testo originale \,$\cdot$\, Olds, #1}\par\vspace{0.14cm}%
 }
 
 % ---- Macro grafiche ----
@@ -279,7 +279,7 @@
 
 
 \vspace*{0.25cm}
-\pill{TealSoft}{TealDark}{MEVPS \,$\cdot$\, ARITMETICA} \hspace{0.25cm} \pill{PeachSoft}{CoralDark}{SEMINARIO}
+\pill{TealSoft}{TealDark}{ARITMETICA \,$\cdot$\, TEORIA DEI NUMERI} \hspace{0.25cm} \pill{PeachSoft}{CoralDark}{SEMINARIO}
 
 \vspace{1.45cm}
 {\titlefont\bfseries\fontsize{36}{41}\selectfont\color{SlateText} Frazioni Continue ed\\[0.15cm]
@@ -296,7 +296,7 @@
   \begin{minipage}{0.68\textwidth}
     {\small\color{SlateMuted} Relatore}\\[-0.04cm]
     {\titlefont\large\color{SlateText} Riccardo Martinelli}\\[0.04cm]
-    {\footnotesize\color{SlateMuted} Riferimento: C. D. Olds, \textit{Frazioni continue} (Zanichelli, Cap. 2)}
+    {\footnotesize\color{SlateMuted} Tratto da C.\ D.\ Olds, \textit{Frazioni continue}, Cap.\ 2}
   \end{minipage}\hfill
   \begin{minipage}{0.28\textwidth}
     \raggedleft\pill{PeachSoft}{CoralDark}{$Ax \pm By = \pm C$}
@@ -315,7 +315,7 @@
 \begin{minipage}[t]{0.315\textwidth}
   \begin{tcolorbox}[tealbox, height=3.8cm]
     \boxtitle{TealDark}{1 $\cdot$ Il problema diofanteo}
-    {\fontsize{12}{16.8}\selectfont Il fattore di Olds ($8x + 5y = 81$), la differenza fra soluzioni in $\mathbb{R}$, $\mathbb{Z}$ e $\mathbb{N}$ e i limiti dei tentativi ragionati.}
+    {\fontsize{12}{16.8}\selectfont Il fattore di Olds ($8x + 5y = 81$), soluzioni in $\mathbb{R}$, $\mathbb{Z}$ e $\mathbb{N}$, tentativi ragionati e richiamo alle congruenze.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.315\textwidth}
@@ -347,8 +347,8 @@
 \end{minipage}\hfill
 \begin{minipage}[t]{0.315\textwidth}
   \begin{tcolorbox}[peachbox, height=3.8cm]
-    \boxtitle{CoralDark}{6 $\cdot$ Marinai, ponti e didattica}
-    {\fontsize{12}{16.8}\selectfont Il problema dei cinque marinai, il ponte con le congruenze, la sintesi sui metodi e le riflessioni didattiche.}
+    \boxtitle{CoralDark}{6 $\cdot$ Marinai, sintesi e didattica}
+    {\fontsize{12}{16.8}\selectfont Il problema dei cinque marinai ($1024x - 15\,625y = 8404$), sintesi sui metodi, didattica e bibliografia.}
   \end{tcolorbox}
 \end{minipage}
 
@@ -442,7 +442,51 @@ Riscrivendo $8x + 5y = 81$ nella forma $81 - 8x = 5y$, ci basta cercare i valori
 \newpage
 
 % ============================================================================
-% SLIDE 5 --- METODO DI EULERO: IDEA E PRIMA RIDUZIONE (Olds sez.2.2)
+% SLIDE 5 --- UN APPROCCIO FAMILIARE DAL PRIMO ANNO: LE CONGRUENZE
+% ============================================================================
+\slideheader{Un approccio familiare dal primo anno: le congruenze}{Congruenze}
+
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[whitecard, height=6.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{L'approccio modulare (Aritmetica, 1\textsuperscript{o} anno)}
+    {\fontsize{11.1}{15.2}\selectfont
+    È il metodo più vicino al percorso di uno studente di matematica (come nel corso di \textit{Aritmetica}, dispense D'Adderio--Gaiffi): l'equazione \mbox{$Ax + By = C$} si traduce in aritmetica modulare:\\[0.12cm]
+    \textbf{1.} Si passa alla congruenza lineare $Ax \equiv C \pmod B$.\\[0.10cm]
+    \textbf{2.} Se $d = \operatorname{MCD}(A, B) \mid C$, si divide tutto (anche il modulo) per $d$ ottenendo $a'x \equiv c' \pmod{b'}$ con $\operatorname{MCD}(a', b') = 1$, e si moltiplica per l'inverso di $a'$ modulo $b'$ (via Bézout o calcolo rapido dei resti).\\[0.10cm]
+    \textbf{3.} Si sostituisce $x = x_0 + b'k$ nell'equazione per ricavare $y$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.425\textwidth}
+  \begin{tcolorbox}[tealbox, height=6.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Esempio: il fattore ($8x + 5y = 81$)}
+    {\fontsize{11.3}{15.6}\selectfont
+    Riducendo modulo $5$:
+    \[
+      8x \equiv 81 \pmod 5 \;\iff\; 3x \equiv 1 \pmod 5.
+    \]
+    L'inverso di $3$ modulo $5$ è $2$ ($3\cdot 2 \equiv 1$):
+    \[
+      x \equiv 2 \pmod 5 \;\implies\; \bm{x = 2 + 5k} \;\; (k \in \mathbb{Z}).
+    \]
+    Sostituendo in $8(2 + 5k) + 5y = 81$:
+    \[
+      16 + 40k + 5y = 81 \;\implies\; \bm{y = 13 - 8k}.
+    \]}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[peachbox, top=7pt, bottom=7pt]
+  \boxtitle{CoralDark}{Non è l'unica strada}
+  {\fontsize{11.3}{15.4}\selectfont
+  Con numeri piccoli le congruenze sono rapidissime, ma con coefficienti grandi trovare l'inverso modulare richiede comunque Euclide a ritroso. Vediamo ora due approcci classici che illuminano lo \textbf{stesso motore aritmetico} da angolazioni diverse: prima il \textbf{metodo di Eulero}, poi le \textbf{ridotte delle frazioni continue}.}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% SLIDE 6 --- METODO DI EULERO: IDEA E PRIMA RIDUZIONE (Olds sez.2.2)
 % ============================================================================
 \slideheader{Il metodo di Eulero: idea e prima riduzione}{Olds sez.2.2}
 
@@ -727,7 +771,7 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
 \vspace{0.20cm}
 \begin{tcolorbox}[whitecard, top=5.5pt, bottom=5.5pt, left=11pt, right=11pt]
   {\fontsize{10.5}{14.4}\selectfont\color{SlateText}
-  \textbf{\color{CoralDark}Raccordo storico --- verso le frazioni continue:} da \textbf{Eulero} (\textit{Algebra}, 1770) si passa a \textbf{Lagrange} (\textit{Additions} all'\textit{Algebra}, 1769--1770), che salda definitivamente le equazioni diofantee alle ridotte delle frazioni continue, fino a \textbf{Carl D.\ Olds} (\textit{Continued Fractions}, 1963 / Zanichelli 1968, collana \textit{New Mathematical Library}, taglio didattico ideale per MEVPS).}
+  \textbf{\color{CoralDark}Raccordo storico --- verso le frazioni continue:} da \textbf{Eulero} (\textit{Algebra}, 1770) a \textbf{Lagrange} (\textit{Additions}, 1769--1770), che salda definitivamente le equazioni diofantee alle ridotte delle frazioni continue --- lo schema espositivo ripreso da \textbf{C.\ D.\ Olds} (1963).}
 \end{tcolorbox}
 
 \newpage
@@ -1655,10 +1699,11 @@ Applicando il Teorema 1.2 a $[2, 3, 3]$ ($a_3 = 3 > 1$) otteniamo lo sviluppo \t
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.53\textwidth}
-  \begin{tcolorbox}[oldsbox, height=4.65cm]
-    \oldstag{p.\,62 --- nota storica}
-    {\rmfamily\fontsize{10.8}{15.0}\selectfont\color{SlateText}
-    {\guillemotleft}Per un'interessante discussione di questo problema e di problemi analoghi, si veda l'articolo della rubrica {\guillemotleft}Mathematical Games{\guillemotright} di Martin Gardner nel numero di \textit{Scientific American} dell'aprile 1958. Un'eccellente raccolta di indicazioni bibliografiche sull'argomento è: \textit{Recreational Mathematics, A Guide to the Literature}, di William L. Schaaf, pubblicato dal \textit{National Council of Teachers of Mathematics}.{\guillemotright}}
+  \begin{tcolorbox}[peachbox, height=4.65cm]
+    \boxtitle{CoralDark}{Un classico della matematica ricreativa}
+    {\fontsize{12}{16.8}\selectfont
+    Reso celebre da \textbf{Martin Gardner} (1958) e ripreso da Olds alla fine del Capitolo 2, questo rompicapo genera coefficienti dell'ordine delle decine di migliaia --- il banco di prova ideale per mettere alla prova le ridotte delle frazioni continue.\\[0.14cm]
+    {\small\color{SlateMuted} (Riferimenti completi nella bibliografia finale.)}}
   \end{tcolorbox}
 \end{minipage}
 
@@ -1784,50 +1829,6 @@ Moltiplicando $(x_1, y_1) = (10\,849,\; 711)$ per $c = 8404$ troviamo una soluzi
 \newpage
 
 % ============================================================================
-% SLIDE 39 --- IL PONTE CON IL PRIMO ANNO: LE CONGRUENZE (ARITMETICA, UNIPI)
-% ============================================================================
-\slideheader{Il ponte con il primo anno: le congruenze (Aritmetica, UniPi)}{Ponte UniPi}
-
-\noindent
-\begin{minipage}[t]{0.55\textwidth}
-  \begin{tcolorbox}[whitecard, height=6.45cm, top=7pt, bottom=7pt]
-    \boxtitle{TealDark}{L'approccio modulare (D'Adderio -- Gaiffi, Cap.\ 2, Sez.\ 5--6)}
-    {\fontsize{11.1}{15.2}\selectfont
-    Nel corso di \textit{Aritmetica} all'Università di Pisa l'equazione \mbox{$Ax + By = C$} si affronta tramite l'aritmetica modulare:\\[0.12cm]
-    \textbf{1.} Si traduce nella congruenza lineare $Ax \equiv C \pmod B$.\\[0.10cm]
-    \textbf{2.} Se $d = \operatorname{MCD}(A, B) \mid C$, si divide tutto (anche il modulo) per $d$ ottenendo $a'x \equiv c' \pmod{b'}$ con $\operatorname{MCD}(a', b') = 1$, e si moltiplica per l'inverso di $a'$ modulo $b'$ (via Bézout o calcolo rapido dei resti).\\[0.10cm]
-    \textbf{3.} Si sostituisce $x = x_0 + b'k$ nell'equazione per ricavare $y$.}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.425\textwidth}
-  \begin{tcolorbox}[tealbox, height=6.45cm, top=7pt, bottom=7pt]
-    \boxtitle{TealDark}{Esempio: il fattore ($8x + 5y = 81$)}
-    {\fontsize{11.3}{15.6}\selectfont
-    Riducendo modulo $5$:
-    \[
-      8x \equiv 81 \pmod 5 \;\iff\; 3x \equiv 1 \pmod 5.
-    \]
-    L'inverso di $3$ modulo $5$ è $2$ ($3\cdot 2 \equiv 1$):
-    \[
-      x \equiv 2 \pmod 5 \;\implies\; \bm{x = 2 + 5k} \;\; (k \in \mathbb{Z}).
-    \]
-    Sostituendo in $8(2 + 5k) + 5y = 81$:
-    \[
-      16 + 40k + 5y = 81 \;\implies\; \bm{y = 13 - 8k}.
-    \]}
-  \end{tcolorbox}
-\end{minipage}
-
-\vspace{0.26cm}
-\begin{tcolorbox}[peachbox, top=7pt, bottom=7pt]
-  \boxtitle{CoralDark}{Raccordo MEVPS}
-  {\fontsize{11.3}{15.4}\selectfont
-  Eulero, congruenze + Bézout e ridotte delle frazioni continue sono \textbf{tre codifiche dello stesso motore} (l'algoritmo di Euclide). Con numeri piccoli le congruenze sono rapidissime, ma con coefficienti grandi (come i $5$ marinai) trovare l'inverso modulare richiede comunque Euclide a ritroso --- ed è lì che la tabella di Olds eccelle.}
-\end{tcolorbox}
-
-\newpage
-
-% ============================================================================
 % SLIDE 40 --- SINTESI FINALE: TRE METODI, UNA STESSA STRUTTURA
 % ============================================================================
 \slideheader{Tre metodi, una stessa struttura}{Conclusione}
@@ -1858,8 +1859,8 @@ Moltiplicando $(x_1, y_1) = (10\,849,\; 711)$ per $c = 8404$ troviamo una soluzi
 \vspace{0.52cm}
 \begin{tcolorbox}[peachbox, top=11pt, bottom=11pt]
   \boxtitle{CoralDark}{Da un punto di vista superiore}
-  {\fontsize{12.6}{17.6}\selectfont
-  Sotto tutti e tre gli approcci agisce la \textbf{stessa struttura aritmetica}: l'algoritmo di Euclide produce un'identità di Bézout tramite le ridotte, una soluzione particolare fissa un punto iniziale sulla retta e il parametro intero $t \in \mathbb{Z}$ genera l'intera famiglia delle soluzioni.}
+  {\fontsize{12.4}{17.2}\selectfont
+  Sotto tutti questi approcci --- incluse le congruenze del primo anno --- agisce la \textbf{stessa struttura aritmetica}: l'algoritmo di Euclide produce un'identità di Bézout tramite le ridotte, una soluzione particolare fissa un punto iniziale sulla retta e il parametro intero $t \in \mathbb{Z}$ genera l'intera famiglia delle soluzioni.}
 \end{tcolorbox}
 
 \newpage
@@ -1900,7 +1901,43 @@ Moltiplicando $(x_1, y_1) = (10\,849,\; 711)$ per $c = 8404$ troviamo una soluzi
 \newpage
 
 % ============================================================================
-% SLIDE 42 --- CHIUSURA E RINGRAZIAMENTI
+% SLIDE 42 --- RIFERIMENTI BIBLIOGRAFICI
+% ============================================================================
+\slideheader{Riferimenti bibliografici}{Bibliografia}
+
+\begin{tcolorbox}[whitecard, top=7pt, bottom=7pt]
+  \boxtitle{TealDark}{Testi principali}
+  {\fontsize{11.2}{15.4}\selectfont
+  $\bullet$ \textbf{C.\ D.\ Olds}, \textit{Continued Fractions}, New Mathematical Library, Mathematical Association of America, 1963 (trad.\ it.\ \textit{Frazioni continue}, Zanichelli, Bologna, 1968 --- Capp.\ 1--2).\\[0.10cm]
+  $\bullet$ \textbf{M.\ D'Adderio, G.\ Gaiffi}, \textit{Dispense del corso di Aritmetica}, Dipartimento di Matematica, Università di Pisa (Cap.\ 2, Sez.\ 5--6: equazioni diofantee lineari e congruenze).}
+\end{tcolorbox}
+
+\vspace{0.22cm}
+\begin{minipage}[t]{0.635\textwidth}
+  \begin{tcolorbox}[tealbox, height=5.95cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Fonti storiche citate}
+    {\fontsize{10.0}{13.6}\selectfont
+    $\bullet$ \textbf{Euclide}, \textit{Elementi} ($\sim 300$ a.C.) $\cdot$ \textbf{Diofanto}, \textit{Arithmetica} (III sec.\ d.C.).\\[0.07cm]
+    $\bullet$ \textbf{\=Aryabha\d{t}a}, \textit{\=Aryabha\d{t}\=\i{}ya} (499 d.C., \textit{ku\d{t}\d{t}aka}) $\cdot$ \textbf{Brahmagupta}, \textit{Br\=ahmasphu\d{t}asiddh\=anta} (628 d.C.).\\[0.07cm]
+    $\bullet$ \textbf{R.\ Bombelli}, \textit{L'Algebra} (1572) $\cdot$ \textbf{P.\ A.\ Cataldi}, \textit{Trattato del modo brevissimo\dots} (1613).\\[0.07cm]
+    $\bullet$ \textbf{C.\ G.\ Bachet de Méziriac}, \textit{Problèmes plaisans et délectables} (2\textsuperscript{a} ed., 1624).\\[0.07cm]
+    $\bullet$ \textbf{J.\ Wallis}, \textit{Arithmetica Infinitorum} (1655) $\cdot$ \textbf{C.\ Huygens}, \textit{Descriptio automati planetarii} (1682).\\[0.07cm]
+    $\bullet$ \textbf{L.\ Euler}, \textit{Vollständige Anleitung zur Algebra} (1770) $\cdot$ \textbf{J.-L.\ Lagrange}, \textit{Additions} (1769--1770).}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.95cm, top=7pt, bottom=7pt]
+    \boxtitle{CoralDark}{Cinque marinai}
+    {\fontsize{10.5}{14.6}\selectfont
+    $\bullet$ \textbf{M.\ Gardner}, {\guillemotleft}Mathematical Games{\guillemotright}, in \textit{Scientific American}, aprile 1958.\\[0.18cm]
+    $\bullet$ \textbf{W.\ L.\ Schaaf}, \textit{Recreational Mathematics: A Guide to the Literature}, National Council of Teachers of Mathematics (NCTM).}
+  \end{tcolorbox}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% SLIDE 43 --- CHIUSURA E RINGRAZIAMENTI
 % ============================================================================
 \vspace*{\fill}
 \begin{center}
