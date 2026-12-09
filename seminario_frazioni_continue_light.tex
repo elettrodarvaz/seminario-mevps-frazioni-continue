@@ -74,7 +74,7 @@
         \fill[PeachSoft, opacity=0.68] (19.7cm, -0.4cm) circle (2.3cm);
         \fill[TealSoft, opacity=0.35] (0.5cm, 13.7875cm) circle (2.5cm);
       \else
-        \ifnum\value{page}=43
+        \ifnum\value{page}=45
           \fill[TealSoft, opacity=0.68] (1.3cm, 13.1cm) circle (4.6cm);
           \fill[PeachSoft, opacity=0.70] (5.2cm, 14.3cm) circle (2.2cm);
           \fill[PeachSoft, opacity=0.62] (24.2cm, 1.0cm) circle (4.2cm);
@@ -85,7 +85,7 @@
           \node[anchor=south west, font=\footnotesize, text=SlateMuted] at (1.35cm, 0.52cm)
             {Frazioni Continue ed Equazioni Diofantee \,$\cdot$\, C. D. Olds, Cap. 2};
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
-            {\thepage\ / 43};
+            {\thepage\ / 45};
         \fi
       \fi
     \end{tikzpicture}%
@@ -321,7 +321,7 @@
 \begin{minipage}[t]{0.315\textwidth}
   \begin{tcolorbox}[whitecard, height=3.8cm]
     \boxtitle{SlateText}{2 $\cdot$ Il metodo di Eulero}
-    {\fontsize{12}{16.8}\selectfont Riduzione dei coefficienti, soluzione in $\mathbb{Z}$, terminazione dell'algoritmo ed esercizio aperto.}
+    {\fontsize{12}{16.8}\selectfont Riduzione dei coefficienti, terminazione dell'algoritmo, svolgimento partecipato ed esercizio sui resti.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.315\textwidth}
@@ -694,7 +694,95 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
 \newpage
 
 % ============================================================================
-% SLIDE 10 --- ESEMPIO APERTO: IL PROBLEMA DEI DUE RESTI (Olds sez.2.2, Es. 7)
+% SLIDE 11 --- RISOLVIAMOLA INSIEME: IL METODO DI EULERO (7x - 4y = 13)
+% ============================================================================
+\slideheader{Risolviamola insieme: il metodo di Eulero}{Partecipata}
+
+\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
+  \boxtitle{TealDark}{Traccia per l'aula (2--3 minuti)}
+  {\fontsize{12.2}{16.8}\selectfont
+  Trovare tutte le soluzioni intere $(x, y) \in \mathbb{Z}^2$ dell'equazione $\bm{7x - 4y = 13}$ applicando il metodo di Eulero.}
+\end{tcolorbox}
+
+\vspace{0.34cm}
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[whitecard, height=5.55cm]
+    \boxtitle{TealDark}{Passi da guidare insieme}
+    {\fontsize{11.8}{16.4}\selectfont
+    \textbf{1.} Quale incognita conviene isolare per prima?\\[0.16cm]
+    \textbf{2.} Quale frazione resta dopo aver estratto la parte intera?\\[0.16cm]
+    \textbf{3.} Introdotto il parametro intero $t$, qual è il secondo passo di riduzione?\\[0.16cm]
+    \textbf{4.} Come ricostruiamo $x$ e $y$ a ritroso in funzione di $u \in \mathbb{Z}$?}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.55cm]
+    \boxtitle{CoralDark}{Controlli rapidi}
+    {\fontsize{11.8}{16.4}\selectfont
+    $\bullet$ Poiché $\operatorname{MCD}(7, 4) = 1$, sappiamo in anticipo che la discesa arriverà a coefficiente $1$ (infinite soluzioni).\\[0.22cm]
+    $\bullet$ Una volta scritta la famiglia generale, verifichiamola subito sostituendo $u = 1$ e $u = 2$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% SLIDE 12 --- SVOLGIMENTO PARTECIPATO: 7x - 4y = 13 (4 riquadri sequenziali)
+% ============================================================================
+\slideheader{Svolgimento partecipato: $7x - 4y = 13$}{Partecipata}
+
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Passo 1 $\cdot$ Prima riduzione (isoliamo $y$)}
+    {\fontsize{11.5}{15.8}\selectfont
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    Isoliamo l'incognita con coefficiente minore ($4$):
+    \[
+      y = \frac{7x - 13}{4} = (x - 3) + \underbrace{\frac{3x - 1}{4}}_{\textstyle =\, t}
+    \]
+    da cui $\bm{3x - 4t = 1}$ con $t \in \mathbb{Z}$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[whitecard, height=4.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Passo 2 $\cdot$ Seconda riduzione (isoliamo $x$)}
+    {\fontsize{11.5}{15.8}\selectfont
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    Ora il coefficiente minore è $3$:
+    \[
+      x = \frac{4t + 1}{3} = t + \underbrace{\frac{t + 1}{3}}_{\textstyle =\, u}
+    \]
+    da cui $\bm{t = 3u - 1}$ con parametro libero $u \in \mathbb{Z}$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{0.32cm}
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=4.15cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Passo 3 $\cdot$ Sostituzione a ritroso}
+    {\fontsize{11.5}{15.8}\selectfont
+    Sostituendo $t = 3u - 1$ nelle relazioni precedenti:\\[0.14cm]
+    $\bullet$ $x = t + u = (3u - 1) + u = \bm{4u - 1}$,\\[0.14cm]
+    $\bullet$ $y = (x - 3) + t = (4u - 4) + (3u - 1) = \bm{7u - 5}$.}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[peachbox, height=4.15cm, top=7pt, bottom=7pt]
+    \boxtitle{CoralDark}{Passo 4 $\cdot$ Soluzione generale e verifica}
+    {\fontsize{11.5}{15.8}\selectfont
+    Famiglia generale ($u \in \mathbb{Z}$): $\bm{(x, y) = (4u - 1,\; 7u - 5)}$.\\[0.16cm]
+    $\bullet$ $u = 1 \implies (3, 2)$:\; $7\cdot 3 - 4\cdot 2 = 21 - 8 = \bm{13}$.\\[0.12cm]
+    $\bullet$ $u = 2 \implies (7, 9)$:\; $7\cdot 7 - 4\cdot 9 = 49 - 36 = \bm{13}$.}
+  \end{tcolorbox}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% SLIDE 13 --- ESEMPIO APERTO: IL PROBLEMA DEI DUE RESTI (Olds sez.2.2, Es. 7)
 % ============================================================================
 \slideheader{Esempio aperto: il problema dei due resti}{Esercizio}
 
