@@ -74,7 +74,7 @@
         \fill[PeachSoft, opacity=0.68] (19.7cm, -0.4cm) circle (2.3cm);
         \fill[TealSoft, opacity=0.35] (0.5cm, 13.7875cm) circle (2.5cm);
       \else
-        \ifnum\value{page}=45
+        \ifnum\value{page}=42
           \fill[TealSoft, opacity=0.68] (1.3cm, 13.1cm) circle (4.6cm);
           \fill[PeachSoft, opacity=0.70] (5.2cm, 14.3cm) circle (2.2cm);
           \fill[PeachSoft, opacity=0.62] (24.2cm, 1.0cm) circle (4.2cm);
@@ -83,7 +83,7 @@
           \fill[TealSoft, opacity=0.42] (24.7cm, 13.7875cm) circle (2.1cm);
           \fill[PeachSoft, opacity=0.42] (0.4cm, 0.35cm) circle (1.7cm);
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
-            {\thepage\ / 45};
+            {\thepage\ / 42};
         \fi
       \fi
     \end{tikzpicture}%
@@ -319,7 +319,7 @@
 \begin{minipage}[t]{0.315\textwidth}
   \begin{tcolorbox}[whitecard, height=3.8cm]
     \boxtitle{SlateText}{2 $\cdot$ Il metodo di Eulero}
-    {\fontsize{12}{16.8}\selectfont Riduzione dei coefficienti, terminazione dell'algoritmo, svolgimento partecipato ed esercizio sui resti.}
+    {\fontsize{12}{16.8}\selectfont Riduzione dei coefficienti, soluzione in $\mathbb{Z}$, terminazione dell'algoritmo e svolgimento partecipato.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.315\textwidth}
@@ -732,10 +732,10 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
 
 \noindent
 \begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[whitecard, height=4.45cm, top=7pt, bottom=7pt]
+  \begin{tcolorbox}[whitecard, height=4.15cm, top=6pt, bottom=6pt]
     \boxtitle{TealDark}{Passo 1 $\cdot$ Prima riduzione (isoliamo $y$)}
-    {\fontsize{11.5}{15.8}\selectfont
-    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    {\fontsize{11.2}{15.2}\selectfont
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
     Isoliamo l'incognita con coefficiente minore ($4$):
     \[
       y = \frac{7x - 13}{4} = (x - 3) + \underbrace{\frac{3x - 1}{4}}_{\textstyle =\, t}
@@ -744,10 +744,10 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[whitecard, height=4.45cm, top=7pt, bottom=7pt]
+  \begin{tcolorbox}[whitecard, height=4.15cm, top=6pt, bottom=6pt]
     \boxtitle{TealDark}{Passo 2 $\cdot$ Seconda riduzione (isoliamo $x$)}
-    {\fontsize{11.5}{15.8}\selectfont
-    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    {\fontsize{11.2}{15.2}\selectfont
+    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
     Ora il coefficiente minore è $3$:
     \[
       x = \frac{4t + 1}{3} = t + \underbrace{\frac{t + 1}{3}}_{\textstyle =\, u}
@@ -756,105 +756,28 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
   \end{tcolorbox}
 \end{minipage}
 
-\vspace{0.32cm}
+\vspace{0.22cm}
 \noindent
 \begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[tealbox, height=4.15cm, top=7pt, bottom=7pt]
+  \begin{tcolorbox}[tealbox, height=3.45cm, top=6pt, bottom=6pt]
     \boxtitle{TealDark}{Passo 3 $\cdot$ Sostituzione a ritroso}
-    {\fontsize{11.5}{15.8}\selectfont
-    Sostituendo $t = 3u - 1$ nelle relazioni precedenti:\\[0.14cm]
-    $\bullet$ $x = t + u = (3u - 1) + u = \bm{4u - 1}$,\\[0.14cm]
+    {\fontsize{11.2}{15.2}\selectfont
+    Sostituendo $t = 3u - 1$ nelle relazioni precedenti:\\[0.10cm]
+    $\bullet$ $x = t + u = (3u - 1) + u = \bm{4u - 1}$,\\[0.10cm]
     $\bullet$ $y = (x - 3) + t = (4u - 4) + (3u - 1) = \bm{7u - 5}$.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[peachbox, height=4.15cm, top=7pt, bottom=7pt]
+  \begin{tcolorbox}[peachbox, height=3.45cm, top=6pt, bottom=6pt]
     \boxtitle{CoralDark}{Passo 4 $\cdot$ Soluzione generale e verifica}
-    {\fontsize{11.5}{15.8}\selectfont
-    Famiglia generale ($u \in \mathbb{Z}$): $\bm{(x, y) = (4u - 1,\; 7u - 5)}$.\\[0.16cm]
-    $\bullet$ $u = 1 \implies (3, 2)$:\; $7\cdot 3 - 4\cdot 2 = 21 - 8 = \bm{13}$.\\[0.12cm]
+    {\fontsize{11.2}{15.2}\selectfont
+    Famiglia generale ($u \in \mathbb{Z}$): $\bm{(x, y) = (4u - 1,\; 7u - 5)}$.\\[0.12cm]
+    $\bullet$ $u = 1 \implies (3, 2)$:\; $7\cdot 3 - 4\cdot 2 = 21 - 8 = \bm{13}$.\\[0.08cm]
     $\bullet$ $u = 2 \implies (7, 9)$:\; $7\cdot 7 - 4\cdot 9 = 49 - 36 = \bm{13}$.}
   \end{tcolorbox}
 \end{minipage}
 
-\newpage
-
-% ============================================================================
-% SLIDE 13 --- ESEMPIO APERTO: IL PROBLEMA DEI DUE RESTI (Olds sez.2.2, Es. 7)
-% ============================================================================
-\slideheader{Esempio aperto: il problema dei due resti}{Esercizio}
-
-\begin{tcolorbox}[oldsbox]
-  \oldstag{p.\,46 --- Problemi 2.2}
-  {\rmfamily\fontsize{12.2}{17}\selectfont\color{SlateText}
-  \textbf{7.} Trovare un numero $N$ che diviso per $20$ dia resto $2$ e diviso per $30$ dia resto $12$. (Basta trovare due interi $x$ ed $y$ tali che $N = 20x + 2 = 30y + 12$. Poi si risolva l'equazione $20x - 30y = 10$).}
-\end{tcolorbox}
-
-\vspace{0.28cm}
-\begin{minipage}[t]{0.48\textwidth}
-  \begin{tcolorbox}[whitecard, height=5.35cm]
-    \boxtitle{TealDark}{Impostazione del problema}
-    {\fontsize{12}{16.6}\selectfont
-    Le due condizioni sul resto della divisione euclidea si scrivono:
-    \[
-      N = 20x + 2, \qquad N = 30y + 12 \quad (x, y \in \mathbb{Z}).
-    \]
-    Uguagliandole si ottiene l'equazione diofantea lineare:
-    \[
-      \color{TealDark}\bm{20x - 30y = 10}.
-    \]}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-  \begin{tcolorbox}[peachbox, height=5.35cm]
-    \boxtitle{CoralDark}{Punti da esplorare insieme}
-    {\fontsize{11.6}{16.2}\selectfont
-    $\bullet$ Qual è il ruolo del fattore comune tra $20$, $30$ e $10$?\\[0.18cm]
-    $\bullet$ Come procede il metodo di Eulero (sia semplificando prima, sia senza semplificare)?\\[0.18cm]
-    $\bullet$ Qual è il \textbf{più piccolo} numero intero positivo $N$ che soddisfa il problema, e come sono fatti tutti gli altri?}
-  \end{tcolorbox}
-\end{minipage}
-
-\newpage
-
-% ============================================================================
-% SLIDE 11 --- SVOLGIMENTO: 20x - 30y = 10 E LA FAMIGLIA DI N
-% ============================================================================
-\slideheader{Svolgimento: $20x - 30y = 10$ e la famiglia di $N$}{Svolgimento}
-
-\begin{minipage}[t]{0.51\textwidth}
-  \begin{tcolorbox}[whitecard, height=4.95cm, top=7pt, bottom=7pt]
-    \boxtitle{TealDark}{1. Riduzione e passo di Eulero}
-    {\fontsize{11.5}{15.8}\selectfont
-    Notiamo che $d = (20, 30) = 10$ divide anche il termine noto $10$; dividendo tutto per $10$ otteniamo $2x - 3y = 1$.\\[0.08cm]
-    Isolando la variabile col coefficiente minore ($x$):
-    \[
-      x = \frac{1 + 3y}{2} = y + \underbrace{\frac{1 + y}{2}}_{\textstyle =\, u} \implies y = 2u - 1 \;\; (u \in \mathbb{Z}).
-    \]
-    Sostituendo a ritroso: $\bm{x = (2u - 1) + u = 3u - 1}$.}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
-  \begin{tcolorbox}[peachbox, height=4.95cm, top=7pt, bottom=7pt]
-    \boxtitle{CoralDark}{E senza dividere prima per $10$?}
-    {\fontsize{11.5}{15.8}\selectfont
-    Applicando Eulero direttamente a $20x - 30y = 10$:
-    \[
-      x = \frac{10 + 30y}{20} = y + \frac{10 + 10y}{20} = y + u
-    \]
-    si ottiene $10(2u - y) = 10$.\\[0.10cm]
-    Diversamente da $6x + 15y = 17$, qui il fattore $10$ \textbf{si semplifica} e l'algoritmo termina comunque su $y = 2u - 1$!}
-  \end{tcolorbox}
-\end{minipage}
-
 \vspace{0.22cm}
-\begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
-  \boxtitle{TealDark}{2. Ricostruzione di $N$ e verifica}
-  {\fontsize{11.5}{15.8}\selectfont
-  Sostituendo $x = 3u - 1$ in $N = 20x + 2$ (o $y = 2u - 1$ in $N = 30y + 12$) si trova $\bm{N = 60u - 18}$ ($u \in \mathbb{Z}$), con passo $60 = \operatorname{mcm}(20, 30)$. Per $u = 1$ si ottiene il minimo positivo $\bm{N = 42}$ ($42 = 20\cdot 2 + 2 = 30\cdot 1 + 12$); in generale $N = 42 + 60k$ ($k \in \mathbb{Z}$).}
-\end{tcolorbox}
-
-\vspace{0.20cm}
 \begin{tcolorbox}[whitecard, top=5.5pt, bottom=5.5pt, left=11pt, right=11pt]
   {\fontsize{10.5}{14.4}\selectfont\color{SlateText}
   \textbf{\color{CoralDark}Raccordo storico --- verso le frazioni continue:} da \textbf{Eulero} (\textit{Algebra}, 1770) a \textbf{Lagrange} (\textit{Additions}, 1769--1770), che salda definitivamente le equazioni diofantee alle ridotte delle frazioni continue --- lo schema espositivo ripreso da \textbf{C.\ D.\ Olds} (1963).}
@@ -863,7 +786,7 @@ Ad ogni passaggio si isola la variabile con il \textbf{coefficiente minore} (in 
 \newpage
 
 % ============================================================================
-% SLIDE 15 --- RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1--1.2)
+% SLIDE 13 --- RICHIAMO CAP. 1: SVILUPPO FINITO E PARITÀ (Olds Teoremi 1.1--1.2)
 % ============================================================================
 \slideheader{Richiamo dal Capitolo 1: sviluppo finito e parità}{Cap. 1}
 
@@ -1375,85 +1298,53 @@ Per risolvere $ax - by = -1$ con $(a, b) = 1$ (esempio: $205x - 93y = -1$), svil
 \newpage
 
 % ============================================================================
-% SLIDE 26 --- ax - by = -1: MODO 2 (COMPLEMENTO) (Olds sez.2.3, Es. 3)
+% SLIDE 27 --- ax - by = -1: MODI 2 E 3 (COMPLEMENTO E CAMBIO DI SEGNO)
 % ============================================================================
-\slideheader{L'equazione $ax - by = -1$: Modo 2 (complemento)}{Olds sez.2.3}
+\slideheader{L'equazione $ax - by = -1$: Modi 2 e 3 (complemento e segno)}{Olds sez.2.3}
 
-{\fontsize{12.6}{17.4}\selectfont
-Se abbiamo \textbf{già risolto} $ax - by = +1$ trovando la soluzione particolare $(x_0, y_0) = (q_{n-1}, p_{n-1})$, non serve ricalcolare una nuova tabella delle ridotte: possiamo costruire subito una soluzione particolare $(x_1, y_1)$ di $ax - by = -1$ prendendo il complemento:}
+{\fontsize{11.8}{16.2}\selectfont
+Se abbiamo \textbf{già risolto} $ax - by = +1$ con soluzione particolare $(x_0, y_0) = (q_{n-1}, p_{n-1})$ --- nel nostro esempio $(49, 108)$ --- non serve rifare la tabella delle ridotte:}
 
-\vspace{0.28cm}
-\begin{tcolorbox}[whitecard]
-  \centering
-  {\fontsize{14.5}{19}\selectfont\color{TealDark}
-  $\bm{x_1 = b - x_0, \qquad\qquad y_1 = a - y_0}$}\\[0.18cm]
-  {\fontsize{12.5}{17}\selectfont
-  $a x_1 - b y_1 = a(b - x_0) - b(a - y_0) = ab - ab - (ax_0 - by_0) = -(ax_0 - by_0) = -1.$}
-\end{tcolorbox}
-
-\vspace{0.30cm}
-\begin{minipage}[t]{0.48\textwidth}
-  \begin{tcolorbox}[tealbox, height=4.25cm]
-    \boxtitle{TealDark}{Applicazione a $205x - 93y = -1$}
-    {\fontsize{12}{16.6}\selectfont
-    Conoscendo già $(x_0, y_0) = (49, 108)$ dall'equazione $205x - 93y = +1$, otteniamo immediatamente:
+\vspace{0.22cm}
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[whitecard, height=5.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Modo 2 $\cdot$ Complemento}
+    {\fontsize{11.2}{15.2}\selectfont
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    Si pone $(x_1, y_1) = (b - x_0,\; a - y_0)$, poiché:
     \[
-      x_1 = 93 - 49 = 44, \qquad y_1 = 205 - 108 = 97.
+      a(b - x_0) - b(a - y_0) = -(ax_0 - by_0) = -1.
     \]
-    È la stessa coppia particolare $(44, 97)$ del Modo 1!}
+    Per $205x - 93y = -1$ con $(49, 108)$:
+    \[
+      x_1 = 93 - 49 = 44, \qquad y_1 = 205 - 108 = 97,
+    \]
+    da cui $\bm{x = 44 + 93t,\; y = 97 + 205t}$ (identica al Modo 1).}
   \end{tcolorbox}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-  \begin{tcolorbox}[peachbox, height=4.25cm]
-    \boxtitle{CoralDark}{Soluzione generale}
-    {\fontsize{12}{16.6}\selectfont
-    Al variare di $t = 0, \pm 1, \pm 2, \dots$:
+\begin{minipage}[t]{0.485\textwidth}
+  \begin{tcolorbox}[tealbox, height=5.45cm, top=7pt, bottom=7pt]
+    \boxtitle{TealDark}{Modo 3 $\cdot$ Cambio di segno}
+    {\fontsize{11.2}{15.2}\selectfont
+    \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+    Ancora più diretto: si moltiplica per $-1$ l'identità $ax_0 - by_0 = 1$, ottenendo $(x_1, y_1) = (-x_0, -y_0)$:
     \[
-      \bm{x = 44 + 93t, \qquad y = 97 + 205t.}
+      205(-49) - 93(-108) = -10\,045 + 10\,044 = -1.
     \]
-    Coincide esattamente con la parametrizzazione trovata sviluppando $205/93$ con $n$ dispari.}
-  \end{tcolorbox}
-\end{minipage}
-
-\newpage
-
-% ============================================================================
-% SLIDE 27 --- ax - by = -1: MODO 3 (CAMBIO DI SEGNO) (Olds sez.2.3, Es. 4)
-% ============================================================================
-\slideheader{L'equazione $ax - by = -1$: Modo 3 (cambio di segno)}{Olds sez.2.3}
-
-{\fontsize{12.6}{17.4}\selectfont
-C'è una terza strada ancora più diretta partendo dalla soluzione particolare $(x_0, y_0) = (49, 108)$ già nota per $205x - 93y = +1$: basta moltiplicare entrambi i membri per $-1$:}
-
-\vspace{0.28cm}
-\begin{tcolorbox}[whitecard]
-  \centering
-  {\fontsize{14}{18.5}\selectfont
-  $205(49) - 93(108) = +1 \qquad \xrightarrow{\;\times\,(-1)\;} \qquad 205(-49) - 93(-108) = -1$}\\[0.18cm]
-  {\fontsize{12.2}{16.6}\selectfont\color{SlateMuted}
-  La coppia $(x_1, y_1) = (-49, -108)$ è dunque subito una soluzione particolare di $205x - 93y = -1$.}
-\end{tcolorbox}
-
-\vspace{0.30cm}
-\begin{minipage}[t]{0.47\textwidth}
-  \begin{tcolorbox}[tealbox, height=4.55cm]
-    \boxtitle{TealDark}{Soluzione generale}
-    {\fontsize{11.8}{16.4}\selectfont
-    Al variare di $t = 0, \pm 1, \pm 2, \dots$:
+    La soluzione generale al variare di $t \in \mathbb{Z}$ diventa:
     \[
       \bm{x = -49 + 93t, \qquad y = -108 + 205t.}
-    \]
-    Verifica ($t = 0$): $205(-49) - 93(-108) = -10\,045 + 10\,044 = -1$.}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.50\textwidth}
-  \begin{tcolorbox}[peachbox, height=4.55cm]
-    \boxtitle{CoralDark}{Equivalenza delle parametrizzazioni (Olds, p.\,53)}
-    {\fontsize{11.8}{16.4}\selectfont
-    Le formule dei Modi 1--2 e del Modo 3 generano \textbf{esattamente le stesse coppie} $(x, y)$, ma non per i medesimi valori di $t$: sono semplicemente sfalsate di un'unità sull'indice.\\[0.14cm]
-    Esempio: $t = 2$ in $(44 + 93t,\; 97 + 205t)$ e $t = 3$ in $(-49 + 93t,\; -108 + 205t)$ danno entrambe $\mathbf{(230, 507)}$.}
+    \]}
   \end{tcolorbox}
 \end{minipage}
+
+\vspace{0.24cm}
+\begin{tcolorbox}[peachbox, top=7pt, bottom=7pt]
+  \boxtitle{CoralDark}{Equivalenza delle parametrizzazioni (Olds, p.\,53)}
+  {\fontsize{11.3}{15.4}\selectfont
+  Le formule dei Modi 1--2 e del Modo 3 generano \textbf{esattamente le stesse coppie} $(x, y)$, semplicemente sfalsate di $1$ sull'indice $t$: ad esempio $t = 2$ in $(44 + 93t,\; 97 + 205t)$ e $t = 3$ in $(-49 + 93t,\; -108 + 205t)$ danno entrambe $\mathbf{(230, 507)}$.}
+\end{tcolorbox}
 
 \newpage
 
