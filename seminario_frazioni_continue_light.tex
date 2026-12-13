@@ -74,7 +74,7 @@
         \fill[PeachSoft, opacity=0.68] (19.7cm, -0.4cm) circle (2.3cm);
         \fill[TealSoft, opacity=0.35] (0.5cm, 13.7875cm) circle (2.5cm);
       \else
-        \ifnum\value{page}=34
+        \ifnum\value{page}=35
           \fill[TealSoft, opacity=0.68] (1.3cm, 13.1cm) circle (4.6cm);
           \fill[PeachSoft, opacity=0.70] (5.2cm, 14.3cm) circle (2.2cm);
           \fill[PeachSoft, opacity=0.62] (24.2cm, 1.0cm) circle (4.2cm);
@@ -83,7 +83,7 @@
           \fill[TealSoft, opacity=0.42] (24.7cm, 13.7875cm) circle (2.1cm);
           \fill[PeachSoft, opacity=0.42] (0.4cm, 0.35cm) circle (1.7cm);
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
-            {\thepage\ / 34};
+            {\thepage\ / 35};
         \fi
       \fi
     \end{tikzpicture}%
@@ -1265,35 +1265,35 @@ Dallo sviluppo \textbf{pari} di $a/b$ abbiamo $a\,q_{n-1} - b\,p_{n-1} = 1$. Per
 \vspace{0.24cm}
 \noindent
 \begin{minipage}[t]{0.235\textwidth}
-  \begin{tcolorbox}[whitecard, height=3.6cm, top=7pt, bottom=7pt]
-    \pill{TealSoft}{TealDark}{Passo 1}\\[0.16cm]
+  \begin{tcolorbox}[whitecard, height=3.95cm, top=7pt, bottom=7pt]
+    \pill{TealSoft}{TealDark}{Passo 1}\\[0.14cm]
     \boxtitle{SlateText}{Verifica $d \mid C$}
-    {\fontsize{11.2}{15.2}\selectfont Calcola $d = (A, B)$. Se $d \nmid C$: \textbf{nessuna soluzione}.}
+    {\fontsize{11.0}{15.0}\selectfont Calcola $d = (A, B)$. Se $d \nmid C$: \textbf{nessuna soluzione}.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.235\textwidth}
-  \begin{tcolorbox}[whitecard, height=3.6cm, top=7pt, bottom=7pt]
-    \pill{TealSoft}{TealDark}{Passo 2}\\[0.16cm]
+  \begin{tcolorbox}[whitecard, height=3.95cm, top=7pt, bottom=7pt]
+    \pill{TealSoft}{TealDark}{Passo 2}\\[0.14cm]
     \boxtitle{SlateText}{Dividi per $d$}
-    {\fontsize{11.2}{15.2}\selectfont Riduci a $ax \pm by = c$ con $(a, b) = 1$.}
+    {\fontsize{11.0}{15.0}\selectfont Riduci a $ax \pm by = c$ con $(a, b) = 1$.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.235\textwidth}
-  \begin{tcolorbox}[whitecard, height=3.6cm, top=7pt, bottom=7pt]
-    \pill{TealSoft}{TealDark}{Passo 3}\\[0.16cm]
-    \boxtitle{SlateText}{Sviluppa $a/b$}
-    {\fontsize{11.2}{15.2}\selectfont Sviluppo \textbf{pari} $n$ e leggi $p_{n-1}, q_{n-1}$.}
+  \begin{tcolorbox}[whitecard, height=3.95cm, top=7pt, bottom=7pt]
+    \pill{TealSoft}{TealDark}{Passo 3}\\[0.14cm]
+    \boxtitle{SlateText}{Ausiliaria $= 1$}
+    {\fontsize{10.8}{14.6}\selectfont Risolvi $ax - by = 1$: sviluppa $a/b$ con $n$ \textbf{pari} e leggi $p_{n-1}, q_{n-1}$.}
   \end{tcolorbox}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.235\textwidth}
-  \begin{tcolorbox}[whitecard, height=3.6cm, top=7pt, bottom=7pt]
-    \pill{TealSoft}{TealDark}{Passo 4}\\[0.16cm]
+  \begin{tcolorbox}[whitecard, height=3.95cm, top=7pt, bottom=7pt]
+    \pill{TealSoft}{TealDark}{Passo 4}\\[0.14cm]
     \boxtitle{SlateText}{Parametrizza}
-    {\fontsize{11.2}{15.2}\selectfont Scrivi la famiglia generale per $t \in \mathbb{Z}$.}
+    {\fontsize{11.0}{15.0}\selectfont Scrivi la famiglia generale per $t \in \mathbb{Z}$.}
   \end{tcolorbox}
 \end{minipage}
 
-\vspace{0.26cm}
+\vspace{0.18cm}
 \begin{minipage}[t]{0.48\textwidth}
   \begin{tcolorbox}[tealbox, height=2.95cm, top=7pt, bottom=7pt]
     \boxtitle{TealDark}{Caso $ax + by = c$ con $(a, b) = 1$}
@@ -1318,34 +1318,52 @@ Dallo sviluppo \textbf{pari} di $a/b$ abbiamo $a\,q_{n-1} - b\,p_{n-1} = 1$. Per
 \newpage
 
 % ============================================================================
-% SLIDE --- MARINAI, NOCI DI COCCO E SCIMMIE: ENUNCIATO E TRADUZIONE (Olds sez.2.7)
+% SLIDE 28 --- MARINAI, NOCI DI COCCO E SCIMMIE: L'ANEDDOTO (Olds sez.2.7)
 % ============================================================================
 \slideheader{Un classico: marinai, noci di cocco e scimmie}{Olds sez.2.7}
 
-\begin{tcolorbox}[whitecard, top=6pt, bottom=6pt]
-  \boxtitle{TealDark}{Il problema (Gardner 1958 / Olds sez.\,2.7)}
-  {\fontsize{11.0}{14.8}\selectfont
-  Cinque marinai naufragano su un'isola e raccolgono un mucchio di $x$ noci di cocco. Durante la notte il \textbf{primo marinaio} si sveglia, divide le noci in $5$ mucchi uguali, vede che \textbf{ne avanza $1$} (che getta alle scimmie), nasconde la sua parte e torna a dormire. A turno, gli altri quattro fanno esattamente lo stesso, ciascuno dando $1$ noce alle scimmie.\\[0.08cm]
-  La mattina dopo dividono le noci rimaste in $5$ mucchi uguali e \textbf{non ne avanza nessuna} (resto $0$!). Trovare il minimo $x > 0$ (e la quota $y$ del mattino).}
+\begin{tcolorbox}[whitecard, top=10pt, bottom=10pt]
+  \boxtitle{TealDark}{La storia del naufragio (Gardner 1958 / Olds sez.\,2.7)}
+  {\fontsize{12.6}{18.0}\selectfont
+  Cinque marinai naufragano su un'isola e raccolgono un mucchio di $x$ noci di cocco. Durante la notte il \textbf{primo marinaio} si sveglia, divide le noci in $5$ mucchi uguali, vede che \textbf{ne avanza $1$} (che getta alle scimmie), nasconde la sua parte e torna a dormire. A turno, gli altri quattro fanno esattamente lo stesso, ciascuno dando $1$ noce alle scimmie.\\[0.20cm]
+  La mattina dopo i cinque dividono le noci rimaste in $5$ mucchi uguali e \textbf{questa volta non ne avanza nessuna} (resto $0$!).}
 \end{tcolorbox}
 
-\vspace{0.16cm}
-\begin{tcolorbox}[tealbox, top=6pt, bottom=6pt]
-  \boxtitle{TealDark}{Traduzione algebrica passo dopo passo}
-  {\fontsize{11.1}{14.8}\selectfont
-  \renewcommand{\arraystretch}{1.28}
+\vspace{0.35cm}
+\begin{tcolorbox}[tealbox, top=10pt, bottom=10pt]
+  \boxtitle{TealDark}{Obiettivo del problema}
+  {\fontsize{12.6}{17.6}\selectfont
+  Trovare il \textbf{minimo numero intero positivo $x$} di noci di cocco del mucchio originario (e la quota $y$ che spetta a ciascun marinaio nella divisione finale del mattino).}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================================
+% SLIDE 29 --- TRADUZIONE ALGEBRICA DEI 5 MARINAI (Olds sez.2.7)
+% ============================================================================
+\slideheader{Traduzione algebrica dei cinque marinai}{Olds sez.2.7}
+
+{\fontsize{12.2}{18.2}\selectfont
+Ogni marinaio toglie $1$ noce per le scimmie, prende $1/5$ del resto e lascia $4/5$ sul mucchio:\par}
+
+\vspace{0.26cm}
+\begin{tcolorbox}[tealbox, top=10pt, bottom=10pt]
+  \boxtitle{TealDark}{Modellizzazione passo dopo passo}
+  {\fontsize{12.0}{17.0}\selectfont
+  \renewcommand{\arraystretch}{1.75}
   \begin{tabular}{ll}
-    \textbf{Dopo il 1\textsuperscript{o} marinaio:} & $\dfrac{4}{5}(x - 1) = \dfrac{4x - 4}{5}$ \\[0.08cm]
-    \textbf{Dopo il 2\textsuperscript{o} marinaio:} & $\dfrac{4}{5}\!\left[\dfrac{4}{5}(x - 1) - 1\right] = \dfrac{16x - 36}{25}$ \\[0.10cm]
+    \textbf{Dopo il 1\textsuperscript{o} marinaio:} & $\dfrac{4}{5}(x - 1) = \dfrac{4x - 4}{5}$ \\[0.22cm]
+    \textbf{Dopo il 2\textsuperscript{o} marinaio:} & $\dfrac{4}{5}\!\left[\dfrac{4}{5}(x - 1) - 1\right] = \dfrac{16x - 36}{25}$ \\[0.26cm]
     \textbf{Dopo il 3\textsuperscript{o}, 4\textsuperscript{o} e 5\textsuperscript{o}:} & $\dfrac{64x - 244}{125} \;\longrightarrow\; \dfrac{256x - 1476}{625} \;\longrightarrow\; \color{TealDark}\dfrac{\bm{1024x - 8404}}{\bm{3125}}$
   \end{tabular}}
 \end{tcolorbox}
 
-\vspace{0.16cm}
-\begin{tcolorbox}[peachbox, top=6pt, bottom=6pt]
+\vspace{0.30cm}
+\begin{tcolorbox}[peachbox, top=10pt, bottom=10pt]
   \centering
-  {\fontsize{11.8}{16.0}\selectfont
-  La divisione finale del mattino impone $\dfrac{1024x - 8404}{3125} = 5y$, cioè:\quad \color{CoralDark}$\bm{1024x - 15\,625y = 8404}$}
+  {\fontsize{12.6}{17.5}\selectfont
+  La divisione finale del mattino impone $\dfrac{1024x - 8404}{3125} = 5y$, cioè:\\[0.14cm]
+  {\fontsize{15}{19}\selectfont\color{CoralDark}$\bm{1024x - 15\,625y = 8404}$}}
 \end{tcolorbox}
 
 \newpage
@@ -1374,23 +1392,14 @@ Scomponendo in fattori primi vediamo subito che $1024 = 2^{10}$ e $15\,625 = 5^6
 \end{tcolorbox}
 
 \vspace{0.28cm}
-\begin{minipage}[t]{0.55\textwidth}
-  \begin{tcolorbox}[tealbox, height=3.65cm]
-    \boxtitle{TealDark}{Soluzione particolare dell'equazione $= 1$}
-    {\fontsize{12}{16.6}\selectfont
-    La penultima ridotta $c_9 = \dfrac{711}{10\,849}$ consegna subito $(x_1, y_1) = (q_9, p_9) = (10\,849,\; 711)$:
-    \[
-      1024(10\,849) - 15\,625(711) = 11\,109\,376 - 11\,109\,375 = 1.
-    \]}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
-  \begin{tcolorbox}[peachbox, height=3.65cm]
-    \boxtitle{CoralDark}{Perché qui brillano le ridotte}
-    {\fontsize{12}{16.6}\selectfont
-    Con coefficienti dell'ordine delle decine di migliaia, i tentativi sono impossibili; la tabella delle ridotte trova la soluzione in appena $10$ colonne.}
-  \end{tcolorbox}
-\end{minipage}
+\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
+  \boxtitle{TealDark}{Soluzione particolare dell'equazione ausiliaria $= 1$}
+  {\fontsize{12.2}{16.8}\selectfont
+  La penultima ridotta $c_9 = \dfrac{711}{10\,849}$ consegna subito $(x_1, y_1) = (q_9, p_9) = \bm{(10\,849,\; 711)}$:
+  \[
+    1024(10\,849) - 15\,625(711) = 11\,109\,376 - 11\,109\,375 = 1.
+  \]}
+\end{tcolorbox}
 
 \newpage
 
