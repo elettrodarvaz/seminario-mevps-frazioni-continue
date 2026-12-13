@@ -74,7 +74,7 @@
         \fill[PeachSoft, opacity=0.68] (19.7cm, -0.4cm) circle (2.3cm);
         \fill[TealSoft, opacity=0.35] (0.5cm, 13.7875cm) circle (2.5cm);
       \else
-        \ifnum\value{page}=35
+        \ifnum\value{page}=34
           \fill[TealSoft, opacity=0.68] (1.3cm, 13.1cm) circle (4.6cm);
           \fill[PeachSoft, opacity=0.70] (5.2cm, 14.3cm) circle (2.2cm);
           \fill[PeachSoft, opacity=0.62] (24.2cm, 1.0cm) circle (4.2cm);
@@ -83,7 +83,7 @@
           \fill[TealSoft, opacity=0.42] (24.7cm, 13.7875cm) circle (2.1cm);
           \fill[PeachSoft, opacity=0.42] (0.4cm, 0.35cm) circle (1.7cm);
           \node[anchor=south east, font=\titlefont\footnotesize, text=TealDark] at (24.05cm, 0.52cm)
-            {\thepage\ / 35};
+            {\thepage\ / 34};
         \fi
       \fi
     \end{tikzpicture}%
@@ -317,7 +317,7 @@
     \item[\color{TealPrimary}\textbullet] \textbf{3 $\cdot$ Richiami dal Capitolo 1}
     \item[\color{TealPrimary}\textbullet] \textbf{4 $\cdot$ Il caso base $ax - by = \pm 1$}
     \item[\color{TealPrimary}\textbullet] \textbf{5 $\cdot$ Estensioni e caso generale}
-    \item[\color{CoralAccent}\textbullet] \textbf{6 $\cdot$ Marinai, sintesi e didattica}
+    \item[\color{CoralAccent}\textbullet] \textbf{6 $\cdot$ Marinai, noci di cocco e scimmie}
   \end{itemize}}
 \end{tcolorbox}
 
@@ -491,7 +491,41 @@ Eulero (\textit{Algebra}, 1770) isola a ogni passo l'incognita con il \textbf{co
 \newpage
 
 % ============================================================================
-% SLIDE 7 --- APPLICAZIONE: 8x + 5y = 81, PRIMA RIDUZIONE (Olds sez.2.2)
+% SLIDE 7 --- RISOLVIAMOLA INSIEME: 8x + 5y = 81 (Partecipata)
+% ============================================================================
+\slideheader{Risolviamola insieme: il metodo di Eulero}{Partecipata}
+
+\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
+  \boxtitle{TealDark}{Esercizio con il pubblico}
+  {\fontsize{12.4}{17.0}\selectfont
+  Trovare le soluzioni naturali $(x, y) \in \mathbb{N}^2$ di $\bm{8x + 5y = 81}$ applicando il metodo di Eulero.}
+\end{tcolorbox}
+
+\vspace{0.34cm}
+\noindent
+\begin{minipage}[t]{0.55\textwidth}
+  \begin{tcolorbox}[whitecard, height=5.1cm]
+    \boxtitle{TealDark}{Scaletta da seguire insieme}
+    {\fontsize{12}{16.8}\selectfont
+    \textbf{1.} Quale incognita isoliamo per prima?\\[0.18cm]
+    \textbf{2.} Quale frazione residua $t$ resta?\\[0.18cm]
+    \textbf{3.} Come prosegue la seconda riduzione ($u$)?\\[0.18cm]
+    \textbf{4.} Quali valori di $u$ danno $x \ge 0$ e $y \ge 0$?}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+  \begin{tcolorbox}[peachbox, height=5.1cm]
+    \boxtitle{CoralDark}{Cosa ci aspettiamo}
+    {\fontsize{12}{16.8}\selectfont
+    $\bullet$ $\operatorname{MCD}(8, 5) = 1 \implies$ arriveremo a coefficiente $1$.\\[0.22cm]
+    $\bullet$ Vediamo se ritroviamo $(2, 13)$ e $(7, 5)$ già visti per tentativi!}
+  \end{tcolorbox}
+\end{minipage}
+
+\newpage
+
+% ============================================================================
+% SLIDE 8 --- APPLICAZIONE: 8x + 5y = 81, PRIMA RIDUZIONE (Olds sez.2.2)
 % ============================================================================
 \slideheader{Applicazione: prima riduzione di $8x + 5y = 81$}{Olds sez.2.2}
 
@@ -620,100 +654,6 @@ Tra le \textbf{infinite soluzioni intere} sulla retta $8x + 5y = 81$, cerchiamo 
       \node[below=18pt, font=\footnotesize\bfseries, text=TealDark] at (-0.5, 0) {$(7,5)$ e $(2,13)$};
     \end{tikzpicture}
   \end{minipage}
-\end{tcolorbox}
-
-\newpage
-
-% ============================================================================
-% SLIDE 10 --- RISOLVIAMOLA INSIEME: IL METODO DI EULERO (7x - 4y = 13)
-% ============================================================================
-\slideheader{Risolviamola insieme: il metodo di Eulero}{Partecipata}
-
-\begin{tcolorbox}[tealbox, top=8pt, bottom=8pt]
-  \boxtitle{TealDark}{Esercizio proposto}
-  {\fontsize{12.2}{16.8}\selectfont
-  Trovare tutte le soluzioni intere $(x, y) \in \mathbb{Z}^2$ di $\bm{7x - 4y = 13}$ con il metodo di Eulero.}
-\end{tcolorbox}
-
-\vspace{0.34cm}
-\noindent
-\begin{minipage}[t]{0.55\textwidth}
-  \begin{tcolorbox}[whitecard, height=5.25cm]
-    \boxtitle{TealDark}{Scaletta in 4 mosse}
-    {\fontsize{12}{16.8}\selectfont
-    \textbf{1.} Quale incognita isoliamo per prima?\\[0.16cm]
-    \textbf{2.} Quale frazione residua $t$ resta?\\[0.16cm]
-    \textbf{3.} Come prosegue la seconda riduzione ($u$)?\\[0.16cm]
-    \textbf{4.} Ricostruzione a ritroso di $x(u)$ e $y(u)$.}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
-  \begin{tcolorbox}[peachbox, height=5.25cm]
-    \boxtitle{CoralDark}{Controlli rapidi}
-    {\fontsize{12}{16.8}\selectfont
-    $\bullet$ $\operatorname{MCD}(7, 4) = 1 \implies$ la discesa arriva di sicuro a coefficiente $1$.\\[0.22cm]
-    $\bullet$ Verifica finale rapida con $u = 1$ e $u = 2$.}
-  \end{tcolorbox}
-\end{minipage}
-
-\newpage
-
-% ============================================================================
-% SLIDE 11 --- SVOLGIMENTO PARTECIPATO: 7x - 4y = 13 (4 riquadri sequenziali)
-% ============================================================================
-\slideheader{Svolgimento partecipato: $7x - 4y = 13$}{Partecipata}
-
-\noindent
-\begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[whitecard, height=4.15cm, top=6pt, bottom=6pt]
-    \boxtitle{TealDark}{Passo 1 $\cdot$ Prima riduzione (isoliamo $y$)}
-    {\fontsize{11.2}{15.2}\selectfont
-    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
-    Coefficiente minore $4$:
-    \[
-      y = \frac{7x - 13}{4} = (x - 3) + \underbrace{\frac{3x - 1}{4}}_{\textstyle =\, t}
-    \]
-    da cui $\bm{3x - 4t = 1}$ con $t \in \mathbb{Z}$.}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[whitecard, height=4.15cm, top=6pt, bottom=6pt]
-    \boxtitle{TealDark}{Passo 2 $\cdot$ Seconda riduzione (isoliamo $x$)}
-    {\fontsize{11.2}{15.2}\selectfont
-    \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
-    Coefficiente minore $3$:
-    \[
-      x = \frac{4t + 1}{3} = t + \underbrace{\frac{t + 1}{3}}_{\textstyle =\, u}
-    \]
-    da cui $\bm{t = 3u - 1}$ con $u \in \mathbb{Z}$ libero.}
-  \end{tcolorbox}
-\end{minipage}
-
-\vspace{0.22cm}
-\noindent
-\begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[tealbox, height=3.45cm, top=6pt, bottom=6pt]
-    \boxtitle{TealDark}{Passo 3 $\cdot$ Sostituzione a ritroso}
-    {\fontsize{11.2}{15.2}\selectfont
-    Sostituendo $t = 3u - 1$:\\[0.10cm]
-    $\bullet$ $x = t + u = (3u - 1) + u = \bm{4u - 1}$,\\[0.10cm]
-    $\bullet$ $y = (x - 3) + t = (4u - 4) + (3u - 1) = \bm{7u - 5}$.}
-  \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.485\textwidth}
-  \begin{tcolorbox}[peachbox, height=3.45cm, top=6pt, bottom=6pt]
-    \boxtitle{CoralDark}{Passo 4 $\cdot$ Soluzione generale e verifica}
-    {\fontsize{11.2}{15.2}\selectfont
-    Famiglia generale ($u \in \mathbb{Z}$): $\bm{(x, y) = (4u - 1,\; 7u - 5)}$.\\[0.12cm]
-    $\bullet$ $u = 1 \implies (3, 2)$:\; $7\cdot 3 - 4\cdot 2 = \bm{13}$.\\[0.08cm]
-    $\bullet$ $u = 2 \implies (7, 9)$:\; $7\cdot 7 - 4\cdot 9 = \bm{13}$.}
-  \end{tcolorbox}
-\end{minipage}
-
-\vspace{0.22cm}
-\begin{tcolorbox}[whitecard, top=5.5pt, bottom=5.5pt, left=11pt, right=11pt]
-  {\fontsize{10.8}{14.6}\selectfont\color{SlateText}
-  \textbf{\color{CoralDark}Verso le frazioni continue:} da \textbf{Eulero} (1770) a \textbf{Lagrange} (1769--1770), che collega le equazioni diofantee alle ridotte delle frazioni continue (come in \textbf{Olds}, 1963).}
 \end{tcolorbox}
 
 \newpage
